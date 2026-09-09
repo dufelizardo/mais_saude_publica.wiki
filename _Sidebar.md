@@ -5,7 +5,7 @@
 - [[Documentacao-da-API]]
 
 **Arquitetura**
-- [[ADR-Index|Índice de ADRs]]
+- [[Índice de ADRs|ADR-Index]]
 - [[ADR-0001-Restaurar-e-Refatorar]]
 - [[ADR-0002-Hierarquia-Autorreferenciada]]
 - [[ADR-0003-Clean-Architecture]]

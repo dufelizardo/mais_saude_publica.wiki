@@ -13,7 +13,7 @@ divergir, o repositório é sempre a fonte da verdade.
 - **[[Onboarding-e-Desenvolvimento]]** — como rodar o projeto localmente, rodar os testes, e como
   funciona o fluxo de branches/PR/CI.
 - **[[Documentacao-da-API]]** — domínio, endpoints e exemplos de request/response.
-- **[[ADR-Index|Decisões de arquitetura (ADRs)]]** — o "porquê" por trás das escolhas técnicas já
+- **[[Decisões de arquitetura (ADRs)|ADR-Index]]** — o "porquê" por trás das escolhas técnicas já
   tomadas e das propostas em avaliação.
 - **[[DER-Atual]]** — schema do banco de dados realmente implementado hoje.
 - **[[DER-Futuro-Proposto]]** — modelo de dados clínico proposto (roadmap, não implementado).
@@ -37,4 +37,4 @@ em [[Documentacao-da-API]].
   PostgreSQL em todos os ambientes.
 - **Proposto, não implementado**: Clean Architecture, autenticação JWT, deploy Docker Compose
   completo, front-end Angular, domínios clínicos (paciente/profissional/atendimento) — ver
-  [[ADR-Index|índice de ADRs]] para o roadmap completo.
+  [[índice de ADRs|ADR-Index]] para o roadmap completo.

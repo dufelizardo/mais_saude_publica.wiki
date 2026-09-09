@@ -80,7 +80,7 @@ futuras em avaliação em [[ADR-0011-Backlog-Fase-2]].
 
 ## Mais documentação
 
-- [[ADR-Index|Decisões de arquitetura (ADRs)]]
+- [[Decisões de arquitetura (ADRs)|ADR-Index]]
 - [[Documentacao-da-API]]
 - [[DER-Atual]] — schema real do banco hoje
 - [[DER-Futuro-Proposto]] — modelo de dados clínico proposto (roadmap)
