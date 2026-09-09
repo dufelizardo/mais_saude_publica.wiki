@@ -17,6 +17,7 @@
 - [[ADR-0009-Esferas-de-Gestao-do-SUS]]
 - [[ADR-0010-Fluxo-de-Branches-e-Pipeline]]
 - [[ADR-0011-Backlog-Fase-2]]
+- [[ADR-0012-Infraestrutura-Local-K3s]]
 
 **Modelo de dados**
 - [[DER-Atual]]

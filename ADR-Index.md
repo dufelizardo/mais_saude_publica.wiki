@@ -28,6 +28,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [[ADR-0009-Esferas-de-Gestao-do-SUS]] | Renomear a hierarquia genérica (Zero/Um/Dois/Três) para as esferas de gestão do SUS (Federal/Estadual/Municipal/Regional) + criar o nível Unidade de Saúde | Proposta |
 | [[ADR-0010-Fluxo-de-Branches-e-Pipeline]] | Fluxo de branches (developer → qaa → homologacao → main) com pipeline de gate no GitHub Actions + troca de MySQL para PostgreSQL | Aceita |
 | [[ADR-0011-Backlog-Fase-2]] | Backlog de melhorias de branching/pipeline (Fase 2): PAT dedicado, feature/fix/hotfix, aprovações obrigatórias, testes de performance | Proposta |
+| [[ADR-0012-Infraestrutura-Local-K3s]] | Infraestrutura local (home-lab K3s + ArgoCD) para os 4 ambientes, resolvendo a pendência de URL persistente em QA/Homologação | Proposta |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de
 reconciliação em cada página. Prioridade de implementação combinada: 0003 (arquitetura), 0006
