@@ -19,6 +19,25 @@
 - [[ADR-0011-Backlog-Fase-2]]
 - [[ADR-0012-Infraestrutura-Local-K3s]]
 
+**Módulo de RH (branch `developer`)**
+- [[ADR-0013-Quinto-Nivel-Unidade-Saude]]
+- [[ADR-0014-Modulo-Profissional-RH]]
+- [[ADR-0015-Pin-Imagens-SHA-ArgoCD]]
+- [[ADR-0016-Deploy-Frontend-Dev]]
+- [[ADR-0017-Matricula-Automatica-CPF-Nao-Unico]]
+- [[ADR-0018-App-Shell-Frontend-RH]]
+- [[ADR-0019-Vincular-Cargo-Lotacao-Cadastro]]
+- [[ADR-0020-Tela-Central-Profissional]]
+- [[ADR-0021-Fluxo-Transferencia-Lotacao]]
+- [[ADR-0022-Composicao-Remuneratoria]]
+- [[ADR-0023-Afastamentos-Licencas-Perfil]]
+- [[ADR-0024-Ponto-Filtro-Periodo]]
+- [[ADR-0025-Folha-Pagamento-Competencia]]
+- [[ADR-0026-Historico-Funcional-Consolidado]]
+- [[ADR-0027-Fatia-8-Treinamento-Avaliacao-SST-Recrutamento]]
+- [[ADR-0028-Fatia-9-Beneficios]]
+- [[ADR-0029-Listagem-Edicao-Contato-Profissional]]
+
 **Modelo de dados**
 - [[DER-Atual]]
 - [[DER-Futuro-Proposto]]

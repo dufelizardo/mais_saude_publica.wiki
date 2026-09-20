@@ -3,7 +3,10 @@
 Registros de decisões de arquitetura do projeto — o "porquê" por trás de escolhas que têm
 trade-offs relevantes e não são óbvias a partir do código sozinho. Espelhado a partir de
 [`docs/adr/`](https://github.com/dufelizardo/mais_saude_publica/tree/main/docs/adr) no
-repositório principal — se algo divergir, o repositório é a fonte da verdade.
+repositório principal — se algo divergir, o repositório é a fonte da verdade. **ADRs 0013 em
+diante documentam o módulo de RH, que vive na branch `developer` e ainda não foi promovido a
+`main`** — os links de referência para `docs/rh/*.md` e `docs/frontend/*.md` dessas páginas
+apontam para `developer`, não `main`.
 
 Cada ADR segue o formato leve de Michael Nygard:
 
@@ -24,16 +27,37 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [[ADR-0005-Separacao-Dominio-JPA]] | Separação entre entidades de domínio e entidades JPA | Proposto |
 | [[ADR-0006-Seguranca-JWT]] | Estratégia de segurança e autenticação com JWT | Proposto |
 | [[ADR-0007-Deploy-Docker]] | Estratégia de deploy com Docker e CI/CD | Proposto |
-| [[ADR-0008-Frontend-Angular]] | Escolha de front-end: Angular + TypeScript | Proposto |
-| [[ADR-0009-Esferas-de-Gestao-do-SUS]] | Renomear a hierarquia genérica (Zero/Um/Dois/Três) para as esferas de gestão do SUS (Federal/Estadual/Municipal/Regional) + criar o nível Unidade de Saúde | Proposta |
+| [[ADR-0008-Frontend-Angular]] | Escolha de front-end: Angular + TypeScript | Aceita (parcialmente implementada) |
+| [[ADR-0009-Esferas-de-Gestao-do-SUS]] | Renomear a hierarquia genérica (Zero/Um/Dois/Três) para as esferas de gestão do SUS (Federal/Estadual/Municipal/Regional) + criar o nível Unidade de Saúde | Aceita (parcialmente implementada) |
 | [[ADR-0010-Fluxo-de-Branches-e-Pipeline]] | Fluxo de branches (developer → qaa → homologacao → main) com pipeline de gate no GitHub Actions + troca de MySQL para PostgreSQL | Aceita |
 | [[ADR-0011-Backlog-Fase-2]] | Backlog de melhorias de branching/pipeline (Fase 2): PAT dedicado, feature/fix/hotfix, aprovações obrigatórias, testes de performance | Proposta |
 | [[ADR-0012-Infraestrutura-Local-K3s]] | Infraestrutura local (home-lab K3s + ArgoCD) para os 4 ambientes, resolvendo a pendência de URL persistente em QA/Homologação | Proposta |
+| [[ADR-0013-Quinto-Nivel-Unidade-Saude]] | Implementar o 5º nível (Unidade de Saúde) e o vínculo de supervisão regional | Aceita |
+| [[ADR-0014-Modulo-Profissional-RH]] | Módulo Profissional/RH com vínculo fraco resolvido por reconciliação | Aceita |
+| [[ADR-0015-Pin-Imagens-SHA-ArgoCD]] | Pinar imagens por SHA para sincronização automática do ArgoCD (sem SSH/restart manual) | Aceita |
+| [[ADR-0016-Deploy-Frontend-Dev]] | Deploy do front-end Angular no ambiente dev, em host separado | Aceita (escopo: dev) |
+| [[ADR-0017-Matricula-Automatica-CPF-Nao-Unico]] | Número de matrícula automático e CPF deixa de ser único em Profissional | Aceita |
+| [[ADR-0018-App-Shell-Frontend-RH]] | App shell de navegação e decisões de frontend da fatia 1 do módulo de RH | Aceita |
+| [[ADR-0019-Vincular-Cargo-Lotacao-Cadastro]] | Vincular cargo e lotação (e portanto salário) no cadastro de profissional | Aceita |
+| [[ADR-0020-Tela-Central-Profissional]] | Tela central do Profissional (fatia 2) | Aceita |
+| [[ADR-0021-Fluxo-Transferencia-Lotacao]] | Fluxo de transferência de lotação embutido no perfil, sem tela própria (fatia 3) | Aceita |
+| [[ADR-0022-Composicao-Remuneratoria]] | Endpoint calculado de composição remuneratória (fatia 4) | Aceita |
+| [[ADR-0023-Afastamentos-Licencas-Perfil]] | Afastamentos e Licenças no perfil (fatia 5) | Aceita |
+| [[ADR-0024-Ponto-Filtro-Periodo]] | Ponto com filtro de período (fatia 6a) | Aceita |
+| [[ADR-0025-Folha-Pagamento-Competencia]] | Folha de pagamento por competência (fatia 6b, fecha a fatia 6) | Aceita |
+| [[ADR-0026-Historico-Funcional-Consolidado]] | Histórico funcional consolidado (fatia 7) | Aceita |
+| [[ADR-0027-Fatia-8-Treinamento-Avaliacao-SST-Recrutamento]] | Fatia 8: Treinamento, Avaliação, SST, Recrutamento | Aceita |
+| [[ADR-0028-Fatia-9-Beneficios]] | Fatia 9: Benefícios (+ endpoint `encerrar` de AdesaoBeneficio) | Aceita |
+| [[ADR-0029-Listagem-Edicao-Contato-Profissional]] | Listagem de profissionais e edição de contato | Aceita |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de
 reconciliação em cada página. Prioridade de implementação combinada: 0003 (arquitetura), 0006
 (segurança) e 0007 (deploy) antes de novos domínios de negócio; 0008 (front-end) é a de menor
 prioridade.
+
+As ADRs 0013 a 0029 documentam o módulo de RH (backend Fases 0-9 + frontend fatias 1-9), construído
+inteiro na branch `developer` e ainda não promovido a `qaa`/`homologacao`/`main`. Rastreado também
+no Jira sob o épico AQUAQE-274 ("Módulo de RH").
 
 Ver também [[DER-Atual]] (schema real implementado hoje) e [[DER-Futuro-Proposto]] (modelo de
 dados clínico futuro/proposto).

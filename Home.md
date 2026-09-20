@@ -32,9 +32,15 @@ em [[Documentacao-da-API]].
 
 ## Status do projeto
 
-- **Implementado e em produção**: CRUD das 4 esferas hierárquicas, fluxo de branches
-  `developer → qaa → homologacao → main` com gate automatizado (JUnit + Robot Framework),
-  PostgreSQL em todos os ambientes.
+- **Implementado e em produção**: CRUD das 4 esferas hierárquicas + Unidade de Saúde (5º nível),
+  fluxo de branches `developer → qaa → homologacao → main` com gate automatizado (JUnit + Robot
+  Framework), PostgreSQL em todos os ambientes, infraestrutura home-lab K3s + ArgoCD (GitOps) para
+  os 4 ambientes.
+- **Implementado só em `developer` (não promovido ainda)**: o módulo de RH inteiro — backend
+  (Fases 0-9: Profissional, Lotação, Cargo/Salário, Benefícios, Afastamentos/Licenças, Ponto,
+  Folha de pagamento, Histórico funcional, Treinamento/Avaliação/SST/Recrutamento) e o frontend
+  Angular correspondente (fatias 1-9, ver ADRs 0013 a 0029). Rastreado no Jira sob o épico
+  AQUAQE-274.
 - **Proposto, não implementado**: Clean Architecture, autenticação JWT, deploy Docker Compose
-  completo, front-end Angular, domínios clínicos (paciente/profissional/atendimento) — ver
+  completo, domínios clínicos (paciente/atendimento) fora do escopo de RH — ver
   [[índice de ADRs|ADR-Index]] para o roadmap completo.
