@@ -38,6 +38,16 @@
 - [[ADR-0028-Fatia-9-Beneficios]]
 - [[ADR-0029-Listagem-Edicao-Contato-Profissional]]
 
+**Setor Administrativo (branch `developer`)**
+- [[ADR-0030-Setor-Administrativo]]
+- [[ADR-0031-Perfil-Administrativo]]
+- [[ADR-0032-Catalogo-Capacidades-Administrativas]]
+- [[ADR-0033-Processos-Administrativos]]
+- [[ADR-0034-Integracao-Administrativo-RH]]
+- [[ADR-0035-Responsabilidade-Administrativa]]
+- [[ADR-0036-Necessidade-de-Pessoal]]
+- [[ADR-0037-Criterio-Especializacao-Administrativa]]
+
 **Modelo de dados**
 - [[DER-Atual]]
 - [[DER-Futuro-Proposto]]

@@ -49,6 +49,14 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [[ADR-0027-Fatia-8-Treinamento-Avaliacao-SST-Recrutamento]] | Fatia 8: Treinamento, Avaliação, SST, Recrutamento | Aceita |
 | [[ADR-0028-Fatia-9-Beneficios]] | Fatia 9: Benefícios (+ endpoint `encerrar` de AdesaoBeneficio) | Aceita |
 | [[ADR-0029-Listagem-Edicao-Contato-Profissional]] | Listagem de profissionais e edição de contato | Aceita |
+| [[ADR-0030-Setor-Administrativo]] | Setor Administrativo e relação com Unidade de Saúde | Proposta |
+| [[ADR-0031-Perfil-Administrativo]] | Perfil Administrativo por tipo de unidade | Proposta |
+| [[ADR-0032-Catalogo-Capacidades-Administrativas]] | Catálogo de capacidades administrativas | Proposta |
+| [[ADR-0033-Processos-Administrativos]] | Processos administrativos por capacidade | Proposta |
+| [[ADR-0034-Integracao-Administrativo-RH]] | Integração Administrativo ↔ RH sem duplicar Profissional | Proposta |
+| [[ADR-0035-Responsabilidade-Administrativa]] | Responsabilidade administrativa separada da lotação | Proposta |
+| [[ADR-0036-Necessidade-de-Pessoal]] | Necessidade de pessoal encaminhada ao RH | Proposta |
+| [[ADR-0037-Criterio-Especializacao-Administrativa]] | Critério para especialização administrativa | Proposta |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de
 reconciliação em cada página. Prioridade de implementação combinada: 0003 (arquitetura), 0006
@@ -58,6 +66,13 @@ prioridade.
 As ADRs 0013 a 0029 documentam o módulo de RH (backend Fases 0-9 + frontend fatias 1-9), construído
 inteiro na branch `developer` e ainda não promovido a `qaa`/`homologacao`/`main`. Rastreado também
 no Jira sob o épico AQUAQE-274 ("Módulo de RH").
+
+As ADRs 0030 a 0037 documentam o Setor Administrativo Adaptativo — um núcleo administrativo único
+e configurável (Setor → Perfil → Capacidade → Processo), reutilizável por qualquer tipo de unidade
+de saúde sem duplicar entidades do RH. Nenhuma fase implementada ainda; vivem também na branch
+`developer`. Sem épico Jira próprio até o momento — ver
+[ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
+para o roadmap completo.
 
 Ver também [[DER-Atual]] (schema real implementado hoje) e [[DER-Futuro-Proposto]] (modelo de
 dados clínico futuro/proposto).

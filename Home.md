@@ -42,5 +42,7 @@ em [[Documentacao-da-API]].
   Angular correspondente (fatias 1-9, ver ADRs 0013 a 0029). Rastreado no Jira sob o épico
   AQUAQE-274.
 - **Proposto, não implementado**: Clean Architecture, autenticação JWT, deploy Docker Compose
-  completo, domínios clínicos (paciente/atendimento) fora do escopo de RH — ver
-  [[índice de ADRs|ADR-Index]] para o roadmap completo.
+  completo, domínios clínicos (paciente/atendimento) fora do escopo de RH, e o **Setor
+  Administrativo Adaptativo** — um núcleo administrativo único e configurável (Setor → Perfil →
+  Capacidade → Processo) reutilizável por qualquer tipo de unidade sem duplicar entidades do RH
+  (ver ADRs 0030 a 0037) — ver [[índice de ADRs|ADR-Index]] para o roadmap completo.
