@@ -49,7 +49,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [[ADR-0027-Fatia-8-Treinamento-Avaliacao-SST-Recrutamento]] | Fatia 8: Treinamento, Avaliação, SST, Recrutamento | Aceita |
 | [[ADR-0028-Fatia-9-Beneficios]] | Fatia 9: Benefícios (+ endpoint `encerrar` de AdesaoBeneficio) | Aceita |
 | [[ADR-0029-Listagem-Edicao-Contato-Profissional]] | Listagem de profissionais e edição de contato | Aceita |
-| [[ADR-0030-Setor-Administrativo]] | Setor Administrativo e relação com Unidade de Saúde | Proposta |
+| [[ADR-0030-Setor-Administrativo]] | Setor Administrativo e relação com Unidade de Saúde | Aceita |
 | [[ADR-0031-Perfil-Administrativo]] | Perfil Administrativo por tipo de unidade | Proposta |
 | [[ADR-0032-Catalogo-Capacidades-Administrativas]] | Catálogo de capacidades administrativas | Proposta |
 | [[ADR-0033-Processos-Administrativos]] | Processos administrativos por capacidade | Proposta |
