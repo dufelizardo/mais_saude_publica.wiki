@@ -27,7 +27,8 @@ rejeitou ao recusar separar `Administracao` de `UnidadeDeSaude` numa proposta ex
 ## Decisão
 
 - Nova entidade `Setor`: `uuid`, `unidade` (`@ManyToOne UnidadeDeSaude`), `nome`, `codigo`, `tipo`,
-  `ativo`.
+  `ativo`. Fase 5 (ver [[ADR-0034-Integracao-Administrativo-RH]]) acrescenta `responsavel`
+  (`@ManyToOne Profissional`, opcional, resolvido por matrícula).
 - Novo enum `TipoSetor`: `ADMINISTRATIVO, ASSISTENCIAL, APOIO, TECNICO` — lista inicial, ampliável
   por dado/negócio conforme outros domínios (assistencial, apoio) forem modelados.
 - **`SetorAdministrativo` não é uma classe ou entidade própria.** É simplesmente um `Setor` com
