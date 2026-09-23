@@ -50,7 +50,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [[ADR-0028-Fatia-9-Beneficios]] | Fatia 9: Benefícios (+ endpoint `encerrar` de AdesaoBeneficio) | Aceita |
 | [[ADR-0029-Listagem-Edicao-Contato-Profissional]] | Listagem de profissionais e edição de contato | Aceita |
 | [[ADR-0030-Setor-Administrativo]] | Setor Administrativo e relação com Unidade de Saúde | Aceita |
-| [[ADR-0031-Perfil-Administrativo]] | Perfil Administrativo por tipo de unidade | Proposta |
+| [[ADR-0031-Perfil-Administrativo]] | Perfil Administrativo por tipo de unidade | Aceita |
 | [[ADR-0032-Catalogo-Capacidades-Administrativas]] | Catálogo de capacidades administrativas | Aceita |
 | [[ADR-0033-Processos-Administrativos]] | Processos administrativos por capacidade | Proposta |
 | [[ADR-0034-Integracao-Administrativo-RH]] | Integração Administrativo ↔ RH sem duplicar Profissional | Proposta |
