@@ -54,8 +54,8 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [[ADR-0032-Catalogo-Capacidades-Administrativas]] | Catálogo de capacidades administrativas | Aceita |
 | [[ADR-0033-Processos-Administrativos]] | Processos administrativos por capacidade | Aceita |
 | [[ADR-0034-Integracao-Administrativo-RH]] | Integração Administrativo ↔ RH sem duplicar Profissional | Aceita |
-| [[ADR-0035-Responsabilidade-Administrativa]] | Responsabilidade administrativa separada da lotação | Proposta |
-| [[ADR-0036-Necessidade-de-Pessoal]] | Necessidade de pessoal encaminhada ao RH | Proposta |
+| [[ADR-0035-Responsabilidade-Administrativa]] | Responsabilidade administrativa separada da lotação | Aceita |
+| [[ADR-0036-Necessidade-de-Pessoal]] | Necessidade de pessoal encaminhada ao RH | Aceita |
 | [[ADR-0037-Criterio-Especializacao-Administrativa]] | Critério para especialização administrativa | Proposta |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de
