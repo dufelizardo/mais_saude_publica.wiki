@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0141-Programas-Metas-E-Indicadores]]
 - [[ADR-0140-Saude-Bucal-Coletiva]]
 - [[ADR-0139-Saude-Bucal-Tratamento-Protetico]]
 - [[ADR-0138-Saude-Bucal-Encaminhamento-Pela-Regulacao]]
@@ -20,7 +21,6 @@
 - [[ADR-0134-Saude-Bucal-Base]]
 - [[ADR-0133-Programas-Campanhas]]
 - [[ADR-0132-Programas-Acoes-Programaticas]]
-- [[ADR-0131-Vigilancia-Surto-E-Medidas]]
 
 **Modelo de dados**
 - [[DER-Atual]]

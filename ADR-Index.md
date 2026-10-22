@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-10-22 (release v1.7.0, 140 ADRs).
+**Atualizado em:** 2026-10-22 (release v1.7.0, 141 ADRs).
 
 ## Índice
 
@@ -124,7 +124,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0106](ADR-0106-Escalas-Tela) | Escalas: tela | Aceita e implementada (parte 4 de 4) |
 | [0107](ADR-0107-Escalas-Intervalo-E-Modelos-De-Jornada) | Escalas: intervalo no turno e modelos de jornada | Aceita e implementada |
 | [0108](ADR-0108-Territorio-E-Adscricao) | Território e Adscrição: domínio próprio | Aceita e implementada (F1 a F4 nas ADRs 0125 a 0129) |
-| [0109](ADR-0109-Programas-Acoes-E-Linhas-De-Cuidado) | Programas, Ações e Linhas de Cuidado: domínio próprio | Aceita (desenho; P1 a P4 nas ADRs 0118, 0119, 0133 e 0132; P5 e P6 a fazer) |
+| [0109](ADR-0109-Programas-Acoes-E-Linhas-De-Cuidado) | Programas, Ações e Linhas de Cuidado: domínio próprio | Aceita (desenho; P1 a P4 e P6 nas ADRs 0118, 0119, 0133, 0132 e 0141; P5 a fazer) |
 | [0110](ADR-0110-Vigilancia-Em-Saude) | Vigilância em Saúde: domínio próprio (e Imunização reservada como #24) | Aceita (desenho; V1 na ADR-0124, V2 nas ADRs 0130 e 0131, V3 a V5 a fazer) |
 | [0111](ADR-0111-Saude-Bucal) | Saúde Bucal: domínio assistencial especializado | Aceita e implementada (SB1 a SB5 nas ADRs 0134 a 0140) |
 | [0112](ADR-0112-Saude-Mental) | Saúde Mental: domínio de atenção psicossocial | Aceita (desenho; SM1 a SM4 nas ADRs 0120 a 0123; SM5 e SM6 a fazer) |
@@ -156,6 +156,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0138](ADR-0138-Saude-Bucal-Encaminhamento-Pela-Regulacao) | Saúde Bucal: encaminhamento odontológico pela Regulação (SB4a) | Aceita e implementada |
 | [0139](ADR-0139-Saude-Bucal-Tratamento-Protetico) | Saúde Bucal: tratamento protético (SB4b) | Aceita e implementada |
 | [0140](ADR-0140-Saude-Bucal-Coletiva) | Saúde Bucal: saúde bucal coletiva (SB5) | Aceita e implementada |
+| [0141](ADR-0141-Programas-Metas-E-Indicadores) | Programas: metas e indicadores programáticos (P6) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 

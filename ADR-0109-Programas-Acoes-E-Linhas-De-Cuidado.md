@@ -7,7 +7,8 @@
 Aceita. **Desenho**; cada fatia tem ADR própria. Implementadas: P1 (catálogo) na
 [ADR-0118](ADR-0118-Programas-Catalogo), P2 (acompanhamento) na [ADR-0119](ADR-0119-Programas-Acompanhamento), P3
 (campanhas) na [ADR-0133](ADR-0133-Programas-Campanhas) e P4 (ações programáticas) na
-[ADR-0132](ADR-0132-Programas-Acoes-Programaticas); P5 e P6 vêm depois. O detalhe está em
+[ADR-0132](ADR-0132-Programas-Acoes-Programaticas) e P6 (metas e indicadores) na
+[ADR-0141](ADR-0141-Programas-Metas-E-Indicadores); a P5 vem depois. O detalhe está em
 [`programas/MODELO-PROGRAMAS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/programas/MODELO-PROGRAMAS.md).
 
 ## Contexto
