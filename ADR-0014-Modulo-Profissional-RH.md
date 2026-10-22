@@ -1,12 +1,14 @@
 # 0014 — Módulo Profissional/RH com vínculo fraco resolvido por reconciliação
 
+> Espelho de [`docs/adr/0014-modulo-profissional-rh-com-vinculo-fraco-por-reconciliacao.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0014-modulo-profissional-rh-com-vinculo-fraco-por-reconciliacao.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
 
 ## Contexto
 
-A RN02 do estudo externo trazido pelo usuário (ver [[ADR-0013-Quinto-Nivel-Unidade-Saude]]) apontava que toda unidade de saúde
+A RN02 do estudo externo trazido pelo usuário (ver ADR-0013) apontava que toda unidade de saúde
 precisa de um "responsável" — o que exige um domínio de RH que hoje não existe no projeto. Um
 requisito real e comum nesse tipo de cadastro apareceu junto: a unidade de saúde e o profissional
 responsável por ela nem sempre são cadastrados na mesma hora, na mesma ordem. Exigir o profissional

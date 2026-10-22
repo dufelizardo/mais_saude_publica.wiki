@@ -1,8 +1,14 @@
 # 0008 — Escolha de front-end: Angular + TypeScript (proposta futura)
 
+> Espelho de [`docs/adr/0008-frontend-angular.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0008-frontend-angular.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
-Proposto — **não implementado**. O repositório é hoje uma API pura (sem nenhum código de front-end). Esta proposta depende de ADR 0006 (JWT) e ADR 0007 (Docker) estarem em andamento, e é a de **menor prioridade** entre as propostas — deve vir depois de arquitetura, segurança e deploy, e depois de expandir os domínios de negócio se aplicável.
+Aceita (parcialmente implementada). A landing page (`frontend/`, Angular 22) já existe e está no ar
+em `dev` (ver ADR-0016) — sem autenticação ainda, já que ADR 0006 (JWT) continua não implementada.
+As telas de CRUD que dependem de login ficam para depois de 0006 avançar.
+
+**Testes: substituído pela [ADR-0077](ADR-0077-Testes-De-Frontend-Com-Robot-Framework).** O frontend é testado com Robot Framework, no mesmo padrão LKDF da API, e a Browser library roda o Playwright por baixo. Playwright isolado não é usado.
 
 ## Contexto
 
@@ -26,7 +32,7 @@ Adotar **Angular 17+** com **TypeScript**, **Angular Material** para componentes
 | Vue | Curva de aprendizado suave | Ecossistema menor para projetos corporativos | ❌ Rejeitada |
 | Svelte | Performance, bundle pequeno | Ecossistema imaturo para o porte deste projeto | ❌ Rejeitada |
 | Angular Material (UI) | Integração nativa com Angular, componentes acessíveis | Visual mais "padrão Google" | ✅ Escolhida sobre PrimeNG/Bootstrap/Tailwind |
-| Playwright (E2E) | Rápido, multi-browser, boa DX | Ferramenta mais nova que Selenium | ✅ Escolhida sobre Cypress/Selenium |
+| Playwright (E2E) | Rápido, multi-browser, boa DX | Ferramenta mais nova que Selenium | ✅ Escolhida sobre Cypress/Selenium — hoje como motor da Browser library do Robot Framework (ADR-0077) |
 
 ## Consequências
 

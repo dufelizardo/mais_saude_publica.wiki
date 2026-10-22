@@ -1,5 +1,7 @@
 # 0022 — Endpoint calculado de composição remuneratória (fatia 4)
 
+> Espelho de [`docs/adr/0022-composicao-remuneratoria-endpoint-calculado.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0022-composicao-remuneratoria-endpoint-calculado.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
@@ -28,9 +30,9 @@ princípio já usado no resto do módulo: uma entidade/conceito, um serviço.
 2. `TabelaSalarial` vigente do cargo (reaproveita a query já existente
    `findFirstByCargo_UuidAndDataVigenciaLessThanEqualOrderByDataVigenciaDesc`).
 3. Anuênio: se existir `RegraAnuenio` pra categoria, `anosCompletos = hoje − Profissional.dataAdmissao`
-   (desta ficha, não soma tempo de fichas antigas — [[ADR-0017-Matricula-Automatica-CPF-Nao-Unico]]);
-   `valorAnuenio = min(anosCompletos, tetoAnos) × percentualPorAno/100 × valorBase`. Sem regra
-   cadastrada, anuênio é zero (não é erro — `RegraAnuenio` é opcional por categoria).
+   (desta ficha, não soma tempo de fichas antigas — ADR-0017); `valorAnuenio =
+   min(anosCompletos, tetoAnos) × percentualPorAno/100 × valorBase`. Sem regra cadastrada, anuênio
+   é zero (não é erro — `RegraAnuenio` é opcional por categoria).
 4. `AjusteIndividual` vigentes: filtrados em memória (`dataInicio <= hoje && (dataFim == null ||
    dataFim >= hoje)`) sobre a lista já existente — sem query nova, a lista por profissional é
    sempre pequena.
@@ -44,10 +46,10 @@ Um profissional sem lotação vigente não tem cargo, logo não tem de onde deri
 
 ### Frontend: nova aba "Composição remuneratória" no perfil, sem formulário
 
-Só leitura — é a mesma tela central do Profissional ([[ADR-0020-Tela-Central-Profissional]]), mostrando o total em
-destaque e a tabela de componentes (base, anuênio com o detalhe do cálculo, cada ajuste vigente).
-Recarregada também depois de registrar uma transferência (aba Lotação, [[ADR-0021-Fluxo-Transferencia-Lotacao]]) ou
-um ajuste individual — ambos afetam o valor calculado.
+Só leitura — é a mesma tela central do Profissional (ADR-0020), mostrando o total em destaque e a
+tabela de componentes (base, anuênio com o detalhe do cálculo, cada ajuste vigente). Recarregada
+também depois de registrar uma transferência (aba Lotação, ADR-0021) ou um ajuste individual —
+ambos afetam o valor calculado.
 
 ## Trade-offs considerados
 
@@ -76,5 +78,5 @@ próprio (provavelmente pré-calculado, diferente deste).
 
 ## Referências
 
-- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/MODELO-RH.md) seções 2.4-2.5 — fórmula original.
-- [[ADR-0020-Tela-Central-Profissional]] — tela onde a nova aba vive.
+- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/MODELO-RH.md) seções 2.4-2.5 — fórmula original.
+- [ADR-0020](ADR-0020-Tela-Central-Profissional) — tela onde a nova aba vive.

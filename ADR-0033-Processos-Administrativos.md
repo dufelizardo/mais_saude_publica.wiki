@@ -1,13 +1,14 @@
 # 0033 — Processos administrativos por capacidade
 
+> Espelho de [`docs/adr/0033-processos-administrativos-por-capacidade.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0033-processos-administrativos-por-capacidade.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada (Fase 4 — [PR #187](https://github.com/dufelizardo/mais_saude_publica/pull/187)).
 
 ## Contexto
 
-O documento-fonte (ver
-[ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md))
+O documento-fonte (ver [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md))
 detalha cada capacidade em processos (ex.: `PATRIMONIO` → Cadastro, Transferência, Inventário,
 Manutenção, Baixa, Descarte). Nenhum recurso administrativo (patrimônio, estoque, contratos etc.)
 existe implementado ainda — modelar processos concretos sem o recurso por trás seria cadastrar
@@ -15,9 +16,9 @@ funcionalidade que a interface sugere existir, mas que não tem endpoint/tela re
 
 O próprio módulo de RH já enfrentou esse problema e resolveu com uma regra explícita (a "Regra da
 fatia 8", registrada em
-[ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/ESCOPO-RH.md#regra-da-fatia-8-definida-pelo-usuário-vale-para-8a-8d)):
-a interface não deve disponibilizar operação sem o endpoint correspondente existir de fato. O
-mesmo princípio se aplica aqui a processos administrativos.
+[ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/ESCOPO-RH.md#regra-da-fatia-8-definida-pelo-usuário-vale-para-8a-8d)): a
+interface não deve disponibilizar operação sem o endpoint correspondente existir de fato. O mesmo
+princípio se aplica aqui a processos administrativos.
 
 ## Decisão
 
@@ -27,8 +28,8 @@ mesmo princípio se aplica aqui a processos administrativos.
   processo cadastrado ainda. Nesse estado, a capacidade está "declarada, não operacional".
 - Processos concretos (ex.: "Cadastro de Patrimônio") só serão cadastrados quando o recurso
   administrativo correspondente for de fato implementado (Etapa 6/7 do roadmap em
-  [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)) —
-  nunca antes, pelo mesmo motivo da regra da fatia 8 do RH.
+  [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)) — nunca antes, pelo mesmo
+  motivo da regra da fatia 8 do RH.
 
 ## Trade-offs considerados
 
@@ -53,7 +54,7 @@ for implementado.
 
 ## Referências
 
-- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
-- [[ADR-0032-Catalogo-Capacidades-Administrativas]]
-- [ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/ESCOPO-RH.md#regra-da-fatia-8-definida-pelo-usuário-vale-para-8a-8d) —
-  regra da fatia 8, mesmo princípio aplicado aqui.
+- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
+- [ADR-0032](ADR-0032-Catalogo-Capacidades-Administrativas)
+- [ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/ESCOPO-RH.md#regra-da-fatia-8-definida-pelo-usuário-vale-para-8a-8d) — regra
+  da fatia 8, mesmo princípio aplicado aqui.

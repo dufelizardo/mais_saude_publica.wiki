@@ -1,8 +1,10 @@
 # 0028 — Fatia 9: Benefícios
 
+> Espelho de [`docs/adr/0028-fatia-9-beneficios.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0028-fatia-9-beneficios.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
-Aceita. Backend implementado (`encerrar`); frontend implementado.
+Aceita. Backend implementado (`encerrar`); frontend em implementação.
 
 ## Contexto
 
@@ -27,11 +29,10 @@ negócio óbvia (encerrar uma adesão a um benefício) que o próprio model já 
 Operação de negócio explícita — não um `PATCH` genérico de atualização de `AdesaoBeneficio`. A
 adesão não é apagada nem alterada destrutivamente, ela ganha um fim. Recebe `dataFim` via query
 param (`@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)`, mesmo estilo já usado em
-`RegistroPontoController`/[[ADR-0024-Ponto-Filtro-Periodo]] para parâmetros de data tipados). Recusa (409) encerrar
-uma adesão que já tem `dataFim` preenchido: não é "atualizar dataFim", é uma ação que só acontece
-uma vez. Segue o mesmo precedente de nomenclatura de `des-habilitar` do `ProfissionalController`
-([[ADR-0017-Matricula-Automatica-CPF-Nao-Unico]]): ação de negócio como sub-recurso do path, não um `PATCH` genérico
-com corpo livre.
+`RegistroPontoController`/ADR-0024 para parâmetros de data tipados). Recusa (409) encerrar uma
+adesão que já tem `dataFim` preenchido: não é "atualizar dataFim", é uma ação que só acontece uma
+vez. Segue o mesmo precedente de nomenclatura de `des-habilitar` do `ProfissionalController`
+(ADR-0017): ação de negócio como sub-recurso do path, não um `PATCH` genérico com corpo livre.
 
 ### Sem campo de `status`: situação continua derivada
 
@@ -77,14 +78,14 @@ PATCH agora existe de verdade, com semântica de negócio explícita.
 
 **Negativas / pendências**: `TipoBeneficio`/`ValorBeneficio` continuam sem `PATCH` — os catálogos
 correspondentes (`/rh/tipos-beneficio`, tela de valores) não oferecem edição, mesma aceitação já
-documentada na [[ADR-0027-Fatia-8-Treinamento-Avaliacao-SST-Recrutamento]] para os demais catálogos sem `PATCH`.
+documentada na ADR-0027 para os demais catálogos sem `PATCH`.
 
 ## Referências
 
-- [[ADR-0017-Matricula-Automatica-CPF-Nao-Unico]] — precedente de
+- [ADR-0017](ADR-0017-Matricula-Automatica-CPF-Nao-Unico) — precedente de
   `des-habilitar` como operação de negócio explícita, reaproveitado para `encerrar`.
-- [[ADR-0024-Ponto-Filtro-Periodo]] — estilo de `@RequestParam` com
+- [ADR-0024](ADR-0024-Ponto-Filtro-Periodo) — estilo de `@RequestParam` com
   `@DateTimeFormat(iso = DateTimeFormat.ISO.DATE)` para parâmetros de data.
-- [[ADR-0027-Fatia-8-Treinamento-Avaliacao-SST-Recrutamento]] — regra "sem PATCH, sem
+- [ADR-0027](ADR-0027-Fatia-8-Treinamento-Avaliacao-SST-Recrutamento) — regra "sem PATCH, sem
   edição na UI" e o padrão de situação derivada, ambos estendidos aqui.
 - PR #154 — `PATCH /adesao-beneficio/{uuid}/encerrar`.

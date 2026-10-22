@@ -1,31 +1,29 @@
 # 0036 — Necessidade de pessoal encaminhada ao RH
 
+> Espelho de [`docs/adr/0036-necessidade-de-pessoal-encaminhada-ao-rh.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0036-necessidade-de-pessoal-encaminhada-ao-rh.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada (Fase 6 — [PR #191](https://github.com/dufelizardo/mais_saude_publica/pull/191)).
 
 ## Contexto
 
-O documento-fonte (ver
-[ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)),
+O documento-fonte (ver [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)),
 seção 21, propõe `NecessidadeDePessoal` (unidade, setor, cargo, quantidade, jornada, competências
 necessárias, justificativa) como o jeito de a unidade identificar necessidade operacional de
 pessoal, encaminhada ao RH para recrutamento/contratação/lotação.
 
 A investigação no código encontrou que o RH **já tem** `Vaga` implementada (fatia 8c de
-recrutamento, ver
-[ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/ESCOPO-RH.md)):
-`unidade` (FK), `cargo` (FK), `quantidade`, `status`. Criar `NecessidadeDePessoal` do zero sem
-considerar `Vaga` duplicaria conceito já existente — é preciso decidir como as duas se relacionam
-sem colisão.
+recrutamento, ver [ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/ESCOPO-RH.md)): `unidade` (FK), `cargo` (FK), `quantidade`,
+`status`. Criar `NecessidadeDePessoal` do zero sem considerar `Vaga` duplicaria conceito já
+existente — é preciso decidir como as duas se relacionam sem colisão.
 
 ## Decisão
 
 - `NecessidadeDePessoal` é uma entidade do domínio **Administrativo** (não do RH): `uuid`, `unidade`
   (FK `UnidadeDeSaude`), `setor` (FK `Setor`, nullable), `cargo` (FK `Cargo` do RH — referência,
-  nunca cópia, ver [[ADR-0034-Integracao-Administrativo-RH]]), `quantidade`, `jornadaSemanalHoras`,
-  `competenciasNecessarias` (texto), `justificativa`, `dataRegistro`, `vagaAssociada` (FK `Vaga`,
-  nullable).
+  nunca cópia, ver ADR-0034), `quantidade`, `jornadaSemanalHoras`, `competenciasNecessarias`
+  (texto), `justificativa`, `dataRegistro`, `vagaAssociada` (FK `Vaga`, nullable).
 - Fluxo: a Administração registra a necessidade; quando o RH decide abrir recrutamento a partir
   dela, cria uma `Vaga` (fluxo/tela do próprio RH, sem alterar o contrato de `Vaga`) e a referência
   é gravada em `vagaAssociada` via `PATCH .../{uuid}/vincular-vaga` — um link informativo, não um
@@ -48,7 +46,7 @@ sem colisão.
 - ✅ Uma entidade só.
 - ❌ Mistura autoridade dos dois domínios na mesma tabela (Administrativo escrevendo em entidade do
   RH) e infla `Vaga` com campos que só importam antes de a vaga existir — contraria a fronteira
-  definida na [[ADR-0034-Integracao-Administrativo-RH]].
+  definida na ADR-0034.
 
 ## Consequências
 
@@ -60,7 +58,7 @@ tabela do RH; rastreável até a `Vaga` quando ela for aberta.
 
 ## Referências
 
-- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
-- [[ADR-0034-Integracao-Administrativo-RH]]
+- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
+- [ADR-0034](ADR-0034-Integracao-Administrativo-RH)
 - `Vaga` (`src/main/java/.../models/Vaga.java`) — fatia 8c do RH, ver
-  [ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/ESCOPO-RH.md).
+  [ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/ESCOPO-RH.md).

@@ -1,5 +1,7 @@
 # 0019 — Vincular cargo e lotação (e portanto salário) no cadastro de profissional
 
+> Espelho de [`docs/adr/0019-vincular-cargo-e-lotacao-no-cadastro-de-profissional.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0019-vincular-cargo-e-lotacao-no-cadastro-de-profissional.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
@@ -8,7 +10,7 @@ Aceita e implementada.
 
 O usuário identificou, testando o cadastro de profissional (`/profissionais/novo`), que o
 formulário não vincula o profissional a nenhum **cargo** nem **unidade de saúde**. Pelo desenho já
-existente do domínio de RH ([MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/MODELO-RH.md), seção 2.4), isso é um problema real, não só
+existente do domínio de RH (`docs/rh/MODELO-RH.md`, seção 2.4), isso é um problema real, não só
 cosmético: **não existe "salário do profissional" solto** — o salário é sempre derivado de
 `Lotacao` (vínculo profissional↔unidade↔cargo, com histórico) → `Cargo` → `TabelaSalarial` vigente.
 Sem uma `Lotacao`, o profissional recém-cadastrado não tem cargo, e sem cargo não há de onde
@@ -96,9 +98,9 @@ o registro manual, por ora, significa chamar a API diretamente ou esperar a fati
 
 ## Referências
 
-- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/MODELO-RH.md)
-  seção 2.4 — desenho de `Lotacao` e derivação de salário.
-- [[ADR-0014-Modulo-Profissional-RH]], [[ADR-0017-Matricula-Automatica-CPF-Nao-Unico]] — contrato de `Profissional`
+- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/MODELO-RH.md) seção 2.4 — desenho de `Lotacao` e derivação de salário.
+- [ADR-0014](ADR-0014-Modulo-Profissional-RH),
+  [ADR-0017](ADR-0017-Matricula-Automatica-CPF-Nao-Unico) — contrato de `Profissional`
   que este ADR não altera.
-- [[ADR-0018-App-Shell-Frontend-RH]] — mesmo padrão de
+- [ADR-0018](ADR-0018-App-Shell-Frontend-RH) — mesmo padrão de
   documentação de decisões de frontend.

@@ -1,5 +1,7 @@
 # Documentação da API
 
+> **Desatualizada:** esta página descreve a API da v1.0. A referência atual é o Swagger da aplicação (`/swagger-ui.html`) e as ADRs de cada domínio.
+
 API REST para gestão da hierarquia de unidades de saúde do SUS — Federal, Estadual, Municipal e
 Regional —, construída em Spring Boot. Cada esfera expõe CRUD completo (criação, busca, listagem,
 atualização de dados de contato/horários e desabilitação) sobre suas próprias instituições.

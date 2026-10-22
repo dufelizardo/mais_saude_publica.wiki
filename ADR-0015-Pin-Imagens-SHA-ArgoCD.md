@@ -1,5 +1,7 @@
 # 0015 — Pinar imagens por SHA para sincronização automática do ArgoCD
 
+> Espelho de [`docs/adr/0015-pinar-imagens-por-sha-para-sincronizacao-automatica-do-argocd.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0015-pinar-imagens-por-sha-para-sincronizacao-automatica-do-argocd.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
@@ -8,8 +10,8 @@ Aceita e implementada.
 
 Cada ambiente (`dev`, `qaa`, `homologacao`, `prod`) tem seu overlay Kustomize
 (`k8s/overlays/<ambiente>/kustomization.yaml`) apontando a imagem pra uma tag **mutável**, com o
-nome da própria branch (`newTag: developer`, `newTag: qaa`, etc — ver [[ADR-0012-Infraestrutura-Local-K3s]]).
-`publish-image.yml` rebuilda e republica essa mesma tag a cada push na branch correspondente.
+nome da própria branch (`newTag: developer`, `newTag: qaa`, etc — ver ADR-0012). `publish-image.yml`
+rebuilda e republica essa mesma tag a cada push na branch correspondente.
 
 O problema: o `syncPolicy` do ArgoCD (mesmo com `selfHeal: true`) só reage a uma mudança real no
 **texto** do manifest versionado no Git — não a um digest novo por trás de uma tag que não mudou de
@@ -23,9 +25,9 @@ O projeto irmão [`LoneWolf`](https://github.com/dufelizardo/LoneWolf) já tinha
 esse problema (ADR-0001/ADR-0003 de lá): pinar o manifest na tag imutável `:<sha>` do build e
 commitar isso de volta no repositório, fazendo o ArgoCD ver um diff real. A diferença aqui é que
 `developer`/`qaa`/`homologacao`/`main` exigem PR pra qualquer mudança (Ruleset "Aprovação
-obrigatória para terceiros", ver [[ADR-0011-Backlog-Fase-2]]) — um push direto com o `GITHUB_TOKEN`
-padrão seria rejeitado pela própria proteção de branch, então o commit de pin precisa de um ator
-com bypass de admin nessa Ruleset.
+obrigatória para terceiros", ver ADR-0011) — um push direto com o `GITHUB_TOKEN` padrão seria
+rejeitado pela própria proteção de branch, então o commit de pin precisa de um ator com bypass de
+admin nessa Ruleset.
 
 ## Decisão
 

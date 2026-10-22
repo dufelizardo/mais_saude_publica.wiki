@@ -1,5 +1,7 @@
 # 0017 — Número de matrícula automático e CPF deixa de ser único em Profissional
 
+> Espelho de [`docs/adr/0017-numero-de-matricula-automatico-e-cpf-nao-unico.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0017-numero-de-matricula-automatico-e-cpf-nao-unico.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
@@ -8,7 +10,7 @@ Aceita e implementada.
 
 O endpoint de desabilitar Profissional (`DELETE /api/v1/profissional/des-habilitar/{cpf}`) só
 alternava `ativo`, sem nunca preencher `dataDesligamento` — campo que já existia na entidade e no
-`ProfissionalResponseDto` desde a [[ADR-0014-Modulo-Profissional-RH]], mas ficou morto (nada escrevia nele). Ao planejar ligar
+`ProfissionalResponseDto` desde a ADR-0014, mas ficou morto (nada escrevia nele). Ao planejar ligar
 esse campo, surgiu uma pergunta de negócio mais profunda: o que acontece quando um profissional
 desligado é recontratado depois?
 

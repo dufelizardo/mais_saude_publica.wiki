@@ -1,8 +1,11 @@
 # 0009 — Renomear a hierarquia genérica para as esferas de gestão do SUS
 
+> Espelho de [`docs/adr/0009-renomear-hierarquia-para-esferas-de-gestao-do-sus.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0009-renomear-hierarquia-para-esferas-de-gestao-do-sus.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
-Proposta — decisão registrada, implementação ainda não feita.
+Aceita (parcialmente implementada — renomeação dos 4 níveis concluída; 5º nível formalizado e
+executado pela ADR-0013).
 
 ## Contexto
 

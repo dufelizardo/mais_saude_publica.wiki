@@ -1,5 +1,7 @@
 # 0025 — Folha de pagamento por competência (fatia 6b, fecha a fatia 6)
 
+> Espelho de [`docs/adr/0025-folha-de-pagamento-por-competencia.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0025-folha-de-pagamento-por-competencia.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
@@ -32,15 +34,15 @@ estado esperado como erro.
 
 `POST /api/v1/folha-pagamento/` não mudou — continua um registro por vez, por profissional (regra
 de negócio: no máximo uma folha por profissional por competência). A aba "Folha de pagamento" no
-perfil ([[ADR-0020-Tela-Central-Profissional]]) ganha o form de registro + o histórico daquele profissional. A tela
-nova serve só pra **consultar** o apanhado da competência, não pra registrar em lote.
+perfil (ADR-0020) ganha o form de registro + o histórico daquele profissional. A tela nova serve
+só pra **consultar** o apanhado da competência, não pra registrar em lote.
 
 ### Nova tela standalone `/rh/folha-pagamento` — a primeira desde a fatia 1 que não é sobre um profissional só
 
 Diferente de tudo construído nas fatias 2-6a (que viveu dentro do perfil de um profissional
 específico), "todos os profissionais numa competência" é uma visão cruzada — não faz sentido
 dentro do perfil de ninguém. Ganhou rota própria e item de menu novo no `AppShell`, mesmo padrão
-de nav-item real (sem decoração) já estabelecido na [[ADR-0018-App-Shell-Frontend-RH]].
+de nav-item real (sem decoração) já estabelecido na ADR-0018.
 
 ## Trade-offs considerados
 
@@ -67,6 +69,6 @@ pra competência inteira. Fora de escopo pedido.
 
 ## Referências
 
-- [[ADR-0020-Tela-Central-Profissional]] — aba "Folha de pagamento" no perfil.
-- [[ADR-0024-Ponto-Filtro-Periodo]] — outra lacuna da mesma fatia 6, resolvida
+- [ADR-0020](ADR-0020-Tela-Central-Profissional) — aba "Folha de pagamento" no perfil.
+- [ADR-0024](ADR-0024-Ponto-Filtro-Periodo) — outra lacuna da mesma fatia 6, resolvida
   antes desta.

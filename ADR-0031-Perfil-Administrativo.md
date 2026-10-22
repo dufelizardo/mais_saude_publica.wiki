@@ -1,13 +1,14 @@
 # 0031 — Perfil Administrativo por tipo de unidade
 
+> Espelho de [`docs/adr/0031-perfil-administrativo-por-tipo-de-unidade.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0031-perfil-administrativo-por-tipo-de-unidade.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada (Fase 3 — [PR #185](https://github.com/dufelizardo/mais_saude_publica/pull/185)).
 
 ## Contexto
 
-O documento-fonte (ver
-[ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md))
+O documento-fonte (ver [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md))
 propõe que o tipo da unidade determine um `PerfilAdministrativo`, que por sua vez determina as
 capacidades disponíveis — em vez de condicionais espalhadas pelo código (`if tipo == HOSPITAL`).
 
@@ -17,16 +18,16 @@ Centro de Reabilitação, Policlínica — que ainda não existem como valores d
 valores, não há "tipo" para associar a um perfil.
 
 O documento-fonte já concorda (sua seção 12) em não criar um `TipoEquipamentoSaude` paralelo,
-reaproveitando `TipoUnidadeDeSaude` — mesma direção que a [[ADR-0013-Quinto-Nivel-Unidade-Saude]]
-já tomou ao generalizar `UnidadeSaudeService.getTiposAceitos(): List<TipoUnidadeDeSaude>` para
-aceitar `UBS` e `HOSPITAL` sob o mesmo 5º nível hierárquico.
+reaproveitando `TipoUnidadeDeSaude` — mesma direção que a ADR-0013 já tomou ao generalizar
+`UnidadeSaudeService.getTiposAceitos(): List<TipoUnidadeDeSaude>` para aceitar `UBS` e `HOSPITAL`
+sob o mesmo 5º nível hierárquico.
 
 ## Decisão
 
 - Estender `TipoUnidadeDeSaude` com novos valores sob o 5º nível ("Unidade de Saúde"), ao lado de
   `UBS`/`HOSPITAL`: `UPA, LABORATORIO, CAPS, CENTRO_ESPECIALIDADES, CENTRO_REABILITACAO,
   POLICLINICA`. Esses valores entram na lista aceita por `UnidadeSaudeService.getTiposAceitos()`,
-  sem exigir novo controller/service (mesmo padrão da [[ADR-0013-Quinto-Nivel-Unidade-Saude]]).
+  sem exigir novo controller/service (mesmo padrão da ADR-0013).
 - Nova entidade `PerfilAdministrativo`: `uuid`, `codigo` (ex.: `ADMIN_UBS`), `nome`, `descricao`,
   `ativo`.
 - Relação `TipoUnidadeDeSaude → PerfilAdministrativo` resolvida por **configuração em tabela** (uma
@@ -67,8 +68,8 @@ virar dado de produção — não é assumido como definitivo por este ADR.
 
 ## Referências
 
-- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
-- [[ADR-0030-Setor-Administrativo]]
-- [[ADR-0013-Quinto-Nivel-Unidade-Saude]] — precedente de `getTiposAceitos()` para múltiplos tipos
-  sob um único service.
-- [[ADR-0032-Catalogo-Capacidades-Administrativas]] — capacidades associadas ao perfil.
+- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
+- [ADR-0030](ADR-0030-Setor-Administrativo)
+- [ADR-0013](ADR-0013-Quinto-Nivel-Unidade-Saude) — precedente de
+  `getTiposAceitos()` para múltiplos tipos sob um único service.
+- [ADR-0032](ADR-0032-Catalogo-Capacidades-Administrativas) — capacidades associadas ao perfil.

@@ -1,5 +1,7 @@
 # 0005 — Separação entre entidades de domínio e entidades JPA (proposta futura)
 
+> Espelho de [`docs/adr/0005-separacao-dominio-jpa.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0005-separacao-dominio-jpa.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Proposto — depende das ADRs 0003 (Clean Architecture) e 0004 (padrões de projeto). Não implementado; hoje `UnidadeDeSaude` é ao mesmo tempo a entidade de domínio e a entidade JPA (ver ADR 0002).

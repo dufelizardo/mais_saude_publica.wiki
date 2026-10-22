@@ -1,12 +1,14 @@
 # 0021 — Fluxo de transferência de lotação embutido no perfil, sem tela própria
 
+> Espelho de [`docs/adr/0021-fluxo-de-transferencia-na-aba-lotacao.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0021-fluxo-de-transferencia-na-aba-lotacao.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
 
 ## Contexto
 
-Fatia 3 do roadmap ([ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/ESCOPO-RH.md) seção 6): "Lotações (fluxo de transferência)", já
+Fatia 3 do roadmap (`docs/rh/ESCOPO-RH.md` seção 6): "Lotações (fluxo de transferência)", já
 identificada desde o planejamento original como sem lacuna de backend — `POST /api/v1/lotacao/`
 já cobre admissão, transferência e mudança de cargo (fecha a vigente, abre uma nova).
 
@@ -15,14 +17,14 @@ já cobre admissão, transferência e mudança de cargo (fecha a vigente, abre u
 Não criar uma tela nova (ex.: `/rh/lotacoes`). Uma `Lotacao` só existe em função de um
 `Profissional` específico — não há um "catálogo de lotações" que faça sentido navegar
 independentemente. Em vez disso, o formulário de "Registrar transferência / mudança de cargo" foi
-adicionado dentro da aba **Lotação** de `/profissionais/perfil` (fatia 2, [[ADR-0020-Tela-Central-Profissional]]),
-logo abaixo do histórico já exibido ali — mesmo padrão de "ver histórico + registrar novo" já
-usado em Tabela salarial (fatia 1) e nas demais abas do perfil (Ajustes, Treinamentos, Avaliações).
+adicionado dentro da aba **Lotação** de `/profissionais/perfil` (fatia 2, ADR-0020), logo abaixo do
+histórico já exibido ali — mesmo padrão de "ver histórico + registrar novo" já usado em Tabela
+salarial (fatia 1) e nas demais abas do perfil (Ajustes, Treinamentos, Avaliações).
 
 Campos do formulário: Unidade (select, reaproveita `UnidadeSaudeService` já usado no cadastro),
 Cargo (select, reaproveita `CargoService`), data de início, jornada semanal opcional, e motivo —
 um `<select>` com as 3 opções que fazem sentido neste contexto (Transferência, Promoção, Mudança de
-cargo); "Admissão" fica de fora porque só se aplica no cadastro inicial ([[ADR-0019-Vincular-Cargo-Lotacao-Cadastro]]).
+cargo); "Admissão" fica de fora porque só se aplica no cadastro inicial (ADR-0019).
 
 ## Trade-offs considerados
 
@@ -48,6 +50,6 @@ sobre serviços já existentes.
 
 ## Referências
 
-- [[ADR-0020-Tela-Central-Profissional]] — aba Lotação onde este formulário vive.
-- [[ADR-0019-Vincular-Cargo-Lotacao-Cadastro]] — outro consumidor de
+- [ADR-0020](ADR-0020-Tela-Central-Profissional) — aba Lotação onde este formulário vive.
+- [ADR-0019](ADR-0019-Vincular-Cargo-Lotacao-Cadastro) — outro consumidor de
   `LotacaoService.criar`, motivo "Admissão".

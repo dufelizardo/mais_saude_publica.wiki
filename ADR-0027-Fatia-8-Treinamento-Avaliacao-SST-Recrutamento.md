@@ -1,5 +1,7 @@
 # 0027 — Fatia 8: Treinamento, Avaliação, SST, Recrutamento
 
+> Espelho de [`docs/adr/0027-fatia-8-treinamento-avaliacao-sst-recrutamento.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0027-fatia-8-treinamento-avaliacao-sst-recrutamento.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
@@ -67,7 +69,7 @@ mesmo padrão de rota aninhada já usado em Cargo → Tabela salarial (fatia 1).
 - ✅ Nunca fica desatualizado — não existe estado inconsistente entre "o que as datas dizem" e "o
   que o campo diz".
 - ❌ Não permite um estado manual fora da lógica de datas (ex.: encerrar um ciclo antes da data
-  fim) — não foi pedido, e adicionar isso hoje seria assumir uma necessidade não confirmada.
+  fim) — não foi pedido, e adicionar isso htoje seria assumir uma necessidade não confirmada.
 
 ## Consequências
 
@@ -103,7 +105,7 @@ granularidade (é a mesma definição de papel, não um texto específico por an
 
 ## Referências
 
-- [[ADR-0018-App-Shell-Frontend-RH]] — padrão de modal/CSS
+- [ADR-0018](ADR-0018-App-Shell-Frontend-RH) — padrão de modal/CSS
   reaproveitado nas telas novas.
-- [[ADR-0020-Tela-Central-Profissional]] — padrão de aba do perfil, reaproveitado pra
+- [ADR-0020](ADR-0020-Tela-Central-Profissional) — padrão de aba do perfil, reaproveitado pra
   SST.

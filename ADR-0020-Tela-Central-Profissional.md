@@ -1,12 +1,14 @@
 # 0020 — Tela central do Profissional (fatia 2)
 
+> Espelho de [`docs/adr/0020-tela-central-do-profissional.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0020-tela-central-do-profissional.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
 
 ## Contexto
 
-Segunda fatia do frontend de RH ([ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/ESCOPO-RH.md) seção 6), depois da fatia 1 (cadastros
+Segunda fatia do frontend de RH (`docs/rh/ESCOPO-RH.md` seção 6), depois da fatia 1 (cadastros
 estruturais). O objetivo era construir um hub de leitura reunindo tudo que já se sabe sobre um
 profissional — dados, lotação, ajustes salariais, treinamentos, avaliações, desligamento — sem
 depender de nenhuma lacuna de backend.
@@ -91,12 +93,11 @@ tela já existente `/profissionais/desligar`, não duplicado aqui).
 **Negativas / pendências**
 - Sem listagem de Profissionais, a navegação até esta tela depende de já ter o CPF em mãos.
 - A aba Desligamento/Rescisão registra o cálculo, mas o **cálculo em si** continua manual (mesma
-  decisão do `MODELO-RH.md`: campos de registro, não cálculo automático).
+  decisão de `docs/rh/MODELO-RH.md`: campos de registro, não cálculo automático).
 
 ## Referências
 
-- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/MODELO-RH.md) — entidades consumidas nesta tela.
-- [[ADR-0018-App-Shell-Frontend-RH]] — padrão de app shell,
+- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/MODELO-RH.md) — entidades consumidas nesta tela.
+- [ADR-0018](ADR-0018-App-Shell-Frontend-RH) — padrão de app shell,
   precedente de "conferir o mockup no arquivo, não de memória".
-- `modelo_front/Equipamentos.html` — fonte do padrão `.detail-card`/`.tabs` (mockup não versionado
-  no repositório).
+- `modelo_front/Equipamentos.html` — fonte do padrão `.detail-card`/`.tabs`.

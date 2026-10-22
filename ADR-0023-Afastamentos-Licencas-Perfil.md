@@ -1,5 +1,7 @@
 # 0023 — Afastamentos e Licenças no perfil (fatia 5)
 
+> Espelho de [`docs/adr/0023-afastamentos-e-licencas-no-perfil.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0023-afastamentos-e-licencas-no-perfil.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
@@ -22,10 +24,9 @@ método, sem `@Query` manual. Novo `GET /api/v1/licenca/profissional/{matricula}
 
 ### Frontend: uma aba só pras duas entidades, não duas abas separadas
 
-"Afastamentos e Licenças" no perfil do profissional ([[ADR-0020-Tela-Central-Profissional]]) — as duas tabelas + os
-dois forms de registro vivem na mesma aba, porque Licença é conceitualmente um subtipo de
-Afastamento (1:1, ver `MODELO-RH.md` seção 5), não uma entidade independente que mereça navegação
-própria.
+"Afastamentos e Licenças" no perfil do profissional (ADR-0020) — as duas tabelas + os dois forms
+de registro vivem na mesma aba, porque Licença é conceitualmente um subtipo de Afastamento (1:1,
+ver `docs/rh/MODELO-RH.md` seção 5), não uma entidade independente que mereça navegação própria.
 
 ### Seletor de afastamento no form de Licença: só ofertar os sem licença ainda
 
@@ -55,5 +56,5 @@ com `Afastamento`) só depois de preencher o formulário inteiro.
 
 ## Referências
 
-- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/MODELO-RH.md) seção 3 (Afastamento) e seção 5 (Licença).
-- [[ADR-0020-Tela-Central-Profissional]] — tela onde esta aba vive.
+- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/MODELO-RH.md) seção 3 (Afastamento) e seção 5 (Licença).
+- [ADR-0020](ADR-0020-Tela-Central-Profissional) — tela onde esta aba vive.

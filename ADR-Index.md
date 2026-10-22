@@ -1,78 +1,165 @@
 # Architecture Decision Records (ADR)
 
-Registros de decisões de arquitetura do projeto — o "porquê" por trás de escolhas que têm
-trade-offs relevantes e não são óbvias a partir do código sozinho. Espelhado a partir de
-[`docs/adr/`](https://github.com/dufelizardo/mais_saude_publica/tree/main/docs/adr) no
-repositório principal — se algo divergir, o repositório é a fonte da verdade. **ADRs 0013 em
-diante documentam o módulo de RH, que vive na branch `developer` e ainda não foi promovido a
-`main`** — os links de referência para `docs/rh/*.md` e `docs/frontend/*.md` dessas páginas
-apontam para `developer`, não `main`.
+Registros de decisões de arquitetura do projeto: o "porquê" por trás de escolhas que têm trade-offs relevantes e não são óbvias a partir do código sozinho. Espelhado a partir de [`docs/adr/`](https://github.com/dufelizardo/mais_saude_publica/tree/main/docs/adr) no repositório principal; se algo divergir, o repositório é a fonte da verdade.
 
 Cada ADR segue o formato leve de Michael Nygard:
 
-- **Status** — Proposta, Aceita, Rejeitada, Substituída (por qual ADR) ou Obsoleta.
-- **Contexto** — o problema, restrição ou situação que motivou a decisão.
-- **Decisão** — o que foi decidido.
-- **Trade-offs considerados** — as alternativas avaliadas e por que a escolhida venceu.
-- **Consequências** — o que essa decisão traz de bom, e o que ela deixa como dívida ou pendência conhecida.
+- **Status**: Proposta, Aceita, Rejeitada, Substituída (por qual ADR) ou Obsoleta.
+- **Contexto**: o problema, restrição ou situação que motivou a decisão.
+- **Decisão**: o que foi decidido.
+- **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
+- **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
+
+**Atualizado em:** 2026-10-22 (release v1.7.0, 139 ADRs).
 
 ## Índice
 
 | ADR | Título | Status |
 |---|---|---|
-| [[ADR-0001-Restaurar-e-Refatorar]] | Restaurar e refatorar o código apagado, em vez de reescrever do zero | Aceita |
-| [[ADR-0002-Hierarquia-Autorreferenciada]] | Modelar a hierarquia de 4 níveis como entidade única autorreferenciada | Aceita |
-| [[ADR-0003-Clean-Architecture]] | Adoção de Clean Architecture | Proposto |
-| [[ADR-0004-Padroes-de-Projeto]] | Adoção de padrões de projeto (Factory, Builder, Strategy, Repository) | Proposto |
-| [[ADR-0005-Separacao-Dominio-JPA]] | Separação entre entidades de domínio e entidades JPA | Proposto |
-| [[ADR-0006-Seguranca-JWT]] | Estratégia de segurança e autenticação com JWT | Proposto |
-| [[ADR-0007-Deploy-Docker]] | Estratégia de deploy com Docker e CI/CD | Proposto |
-| [[ADR-0008-Frontend-Angular]] | Escolha de front-end: Angular + TypeScript | Aceita (parcialmente implementada) |
-| [[ADR-0009-Esferas-de-Gestao-do-SUS]] | Renomear a hierarquia genérica (Zero/Um/Dois/Três) para as esferas de gestão do SUS (Federal/Estadual/Municipal/Regional) + criar o nível Unidade de Saúde | Aceita (parcialmente implementada) |
-| [[ADR-0010-Fluxo-de-Branches-e-Pipeline]] | Fluxo de branches (developer → qaa → homologacao → main) com pipeline de gate no GitHub Actions + troca de MySQL para PostgreSQL | Aceita |
-| [[ADR-0011-Backlog-Fase-2]] | Backlog de melhorias de branching/pipeline (Fase 2): PAT dedicado, feature/fix/hotfix, aprovações obrigatórias, testes de performance | Proposta |
-| [[ADR-0012-Infraestrutura-Local-K3s]] | Infraestrutura local (home-lab K3s + ArgoCD) para os 4 ambientes, resolvendo a pendência de URL persistente em QA/Homologação | Proposta |
-| [[ADR-0013-Quinto-Nivel-Unidade-Saude]] | Implementar o 5º nível (Unidade de Saúde) e o vínculo de supervisão regional | Aceita |
-| [[ADR-0014-Modulo-Profissional-RH]] | Módulo Profissional/RH com vínculo fraco resolvido por reconciliação | Aceita |
-| [[ADR-0015-Pin-Imagens-SHA-ArgoCD]] | Pinar imagens por SHA para sincronização automática do ArgoCD (sem SSH/restart manual) | Aceita |
-| [[ADR-0016-Deploy-Frontend-Dev]] | Deploy do front-end Angular no ambiente dev, em host separado | Aceita (escopo: dev) |
-| [[ADR-0017-Matricula-Automatica-CPF-Nao-Unico]] | Número de matrícula automático e CPF deixa de ser único em Profissional | Aceita |
-| [[ADR-0018-App-Shell-Frontend-RH]] | App shell de navegação e decisões de frontend da fatia 1 do módulo de RH | Aceita |
-| [[ADR-0019-Vincular-Cargo-Lotacao-Cadastro]] | Vincular cargo e lotação (e portanto salário) no cadastro de profissional | Aceita |
-| [[ADR-0020-Tela-Central-Profissional]] | Tela central do Profissional (fatia 2) | Aceita |
-| [[ADR-0021-Fluxo-Transferencia-Lotacao]] | Fluxo de transferência de lotação embutido no perfil, sem tela própria (fatia 3) | Aceita |
-| [[ADR-0022-Composicao-Remuneratoria]] | Endpoint calculado de composição remuneratória (fatia 4) | Aceita |
-| [[ADR-0023-Afastamentos-Licencas-Perfil]] | Afastamentos e Licenças no perfil (fatia 5) | Aceita |
-| [[ADR-0024-Ponto-Filtro-Periodo]] | Ponto com filtro de período (fatia 6a) | Aceita |
-| [[ADR-0025-Folha-Pagamento-Competencia]] | Folha de pagamento por competência (fatia 6b, fecha a fatia 6) | Aceita |
-| [[ADR-0026-Historico-Funcional-Consolidado]] | Histórico funcional consolidado (fatia 7) | Aceita |
-| [[ADR-0027-Fatia-8-Treinamento-Avaliacao-SST-Recrutamento]] | Fatia 8: Treinamento, Avaliação, SST, Recrutamento | Aceita |
-| [[ADR-0028-Fatia-9-Beneficios]] | Fatia 9: Benefícios (+ endpoint `encerrar` de AdesaoBeneficio) | Aceita |
-| [[ADR-0029-Listagem-Edicao-Contato-Profissional]] | Listagem de profissionais e edição de contato | Aceita |
-| [[ADR-0030-Setor-Administrativo]] | Setor Administrativo e relação com Unidade de Saúde | Aceita |
-| [[ADR-0031-Perfil-Administrativo]] | Perfil Administrativo por tipo de unidade | Aceita |
-| [[ADR-0032-Catalogo-Capacidades-Administrativas]] | Catálogo de capacidades administrativas | Aceita |
-| [[ADR-0033-Processos-Administrativos]] | Processos administrativos por capacidade | Aceita |
-| [[ADR-0034-Integracao-Administrativo-RH]] | Integração Administrativo ↔ RH sem duplicar Profissional | Aceita |
-| [[ADR-0035-Responsabilidade-Administrativa]] | Responsabilidade administrativa separada da lotação | Aceita |
-| [[ADR-0036-Necessidade-de-Pessoal]] | Necessidade de pessoal encaminhada ao RH | Aceita |
-| [[ADR-0037-Criterio-Especializacao-Administrativa]] | Critério para especialização administrativa | Proposta |
+| [0001](ADR-0001-Restaurar-e-Refatorar) | Restaurar e refatorar o código apagado, em vez de reescrever do zero | Aceita |
+| [0002](ADR-0002-Hierarquia-Autorreferenciada) | Modelar a hierarquia de 4 níveis como entidade única autorreferenciada | Aceita |
+| [0003](ADR-0003-Clean-Architecture) | Adoção de Clean Architecture | Proposto |
+| [0004](ADR-0004-Padroes-de-Projeto) | Adoção de padrões de projeto (Factory, Builder, Strategy, Repository) | Proposto |
+| [0005](ADR-0005-Separacao-Dominio-JPA) | Separação entre entidades de domínio e entidades JPA | Proposto |
+| [0006](ADR-0006-Seguranca-JWT) | Estratégia de segurança e autenticação com JWT | Substituída (0054) |
+| [0007](ADR-0007-Deploy-Docker) | Estratégia de deploy com Docker e CI/CD | Proposto |
+| [0008](ADR-0008-Frontend-Angular) | Escolha de front-end: Angular + TypeScript | Aceita (parcialmente implementada; testes substituídos pela 0077) |
+| [0009](ADR-0009-Esferas-de-Gestao-do-SUS) | Renomear a hierarquia genérica (Zero/Um/Dois/Três) para as esferas de gestão do SUS (Federal/Estadual/Municipal/Regional) + criar o nível Unidade de Saúde | Aceita (parcialmente implementada) |
+| [0010](ADR-0010-Fluxo-de-Branches-e-Pipeline) | Fluxo de branches (developer → qaa → homologacao → main) com pipeline de gate no GitHub Actions + troca de MySQL para PostgreSQL | Aceita |
+| [0011](ADR-0011-Backlog-Fase-2) | Backlog de melhorias de branching/pipeline (Fase 2): PAT dedicado, feature/fix/hotfix, aprovações obrigatórias, testes de performance | Proposta |
+| [0012](ADR-0012-Infraestrutura-Local-K3s) | Infraestrutura local (home-lab K3s + ArgoCD) para os 4 ambientes, resolvendo a pendência de URL persistente em QA/Homologação | Proposta |
+| [0013](ADR-0013-Quinto-Nivel-Unidade-Saude) | Implementar o 5º nível (Unidade de Saúde) e o vínculo de supervisão regional | Aceita |
+| [0014](ADR-0014-Modulo-Profissional-RH) | Módulo Profissional/RH com vínculo fraco resolvido por reconciliação | Aceita |
+| [0015](ADR-0015-Pin-Imagens-SHA-ArgoCD) | Pinar imagens por SHA para sincronização automática do ArgoCD (sem SSH/restart manual) | Aceita |
+| [0016](ADR-0016-Deploy-Frontend-Dev) | Deploy do front-end Angular no ambiente dev, em host separado | Aceita (escopo: dev) |
+| [0017](ADR-0017-Matricula-Automatica-CPF-Nao-Unico) | Número de matrícula automático e CPF deixa de ser único em Profissional | Aceita |
+| [0018](ADR-0018-App-Shell-Frontend-RH) | App shell de navegação e decisões de frontend da fatia 1 do módulo de RH | Aceita |
+| [0019](ADR-0019-Vincular-Cargo-Lotacao-Cadastro) | Vincular cargo e lotação (e portanto salário) no cadastro de profissional | Aceita |
+| [0020](ADR-0020-Tela-Central-Profissional) | Tela central do Profissional (fatia 2) | Aceita |
+| [0021](ADR-0021-Fluxo-Transferencia-Lotacao) | Fluxo de transferência de lotação embutido no perfil, sem tela própria (fatia 3) | Aceita |
+| [0022](ADR-0022-Composicao-Remuneratoria) | Endpoint calculado de composição remuneratória (fatia 4) | Aceita |
+| [0023](ADR-0023-Afastamentos-Licencas-Perfil) | Afastamentos e Licenças no perfil (fatia 5) | Aceita |
+| [0024](ADR-0024-Ponto-Filtro-Periodo) | Ponto com filtro de período (fatia 6a) | Aceita |
+| [0025](ADR-0025-Folha-Pagamento-Competencia) | Folha de pagamento por competência (fatia 6b, fecha a fatia 6) | Aceita |
+| [0026](ADR-0026-Historico-Funcional-Consolidado) | Histórico funcional consolidado (fatia 7) | Aceita |
+| [0027](ADR-0027-Fatia-8-Treinamento-Avaliacao-SST-Recrutamento) | Fatia 8: Treinamento, Avaliação, SST, Recrutamento | Aceita |
+| [0028](ADR-0028-Fatia-9-Beneficios) | Fatia 9: Benefícios (+ endpoint `encerrar` de AdesaoBeneficio) | Aceita |
+| [0029](ADR-0029-Listagem-Edicao-Contato-Profissional) | Listagem de profissionais e edição de contato | Aceita |
+| [0030](ADR-0030-Setor-Administrativo) | Setor Administrativo e relação com Unidade de Saúde | Aceita |
+| [0031](ADR-0031-Perfil-Administrativo) | Perfil Administrativo por tipo de unidade | Aceita |
+| [0032](ADR-0032-Catalogo-Capacidades-Administrativas) | Catálogo de capacidades administrativas | Aceita |
+| [0033](ADR-0033-Processos-Administrativos) | Processos administrativos por capacidade | Aceita |
+| [0034](ADR-0034-Integracao-Administrativo-RH) | Integração Administrativo ↔ RH sem duplicar Profissional | Aceita |
+| [0035](ADR-0035-Responsabilidade-Administrativa) | Responsabilidade administrativa separada da lotação | Aceita |
+| [0036](ADR-0036-Necessidade-de-Pessoal) | Necessidade de pessoal encaminhada ao RH | Aceita |
+| [0037](ADR-0037-Criterio-Especializacao-Administrativa) | Critério para especialização administrativa | Proposta |
+| [0038](ADR-0038-App-Shell-Dinamico-E-Telas-De-Frontend-Do-Setor-Administrativo) | App shell dinâmico e decisões de frontend do Setor Administrativo | Aceita |
+| [0039](ADR-0039-Mapa-De-Dominios-E-Prioridades-De-Arquitetura) | Mapa de domínios do Mais Saúde Pública e prioridades de arquitetura | Aceita |
+| [0040](ADR-0040-Paciente-Primeira-Entidade-Da-Assistencia) | Paciente: primeira entidade da onda Assistência | Aceita |
+| [0041](ADR-0041-Atendimento-Registra-Entrada-Do-Paciente-Na-Rede) | Atendimento registra a entrada do paciente na rede | Aceita |
+| [0042](ADR-0042-Agendamento-Independente-Do-Atendimento) | Agendamento, independente do Atendimento | Aceita |
+| [0043](ADR-0043-Consulta-Registrada-Durante-O-Atendimento) | Consulta registrada durante o Atendimento | Aceita |
+| [0044](ADR-0044-Procedimento-Realizado-Durante-A-Consulta) | Procedimento realizado durante a Consulta | Aceita (estendida pela ADR-0136: também direto no atendimento) |
+| [0045](ADR-0045-Prontuario-Agregacao-De-Leitura) | Prontuário como agregação de leitura no backend | Aceita |
+| [0046](ADR-0046-Telas-De-Frontend-Da-Onda-Assistencia) | Telas de frontend da onda Assistência | Aceita |
+| [0047](ADR-0047-Triagem-Primeira-Entidade-Da-Enfermagem) | Triagem: primeira entidade do domínio Enfermagem | Aceita |
+| [0048](ADR-0048-Evolucao-De-Enfermagem-Segunda-Entidade-Da-Enfermagem) | Evolução de Enfermagem: segunda entidade do domínio Enfermagem | Aceita |
+| [0049](ADR-0049-Medicamento-Primeira-Entidade-Da-Farmacia) | Medicamento: primeira entidade do domínio Farmácia | Aceita |
+| [0050](ADR-0050-Lote-Segunda-Entidade-Da-Farmacia) | Lote: segunda entidade do domínio Farmácia | Aceita |
+| [0051](ADR-0051-Dispensacao-Terceira-Entidade-Da-Farmacia) | Dispensação: terceira entidade do domínio Farmácia | Aceita |
+| [0052](ADR-0052-Tela-De-Pacientes-Lista-Mais-Painel-De-Detalhe) | Tela de Pacientes: lista + painel de detalhe, com estados "Em breve" | Aceita |
+| [0053](ADR-0053-Criterio-De-Governanca-Para-Equipamentos-De-Saude) | Critério de governança para equipamentos de saúde (evitar lista plana em `TipoUnidadeDeSaude`) | Aceita (complementada pela 0115) |
+| [0054](ADR-0054-Modelo-De-Identidade-Autorizacao-E-Auditoria) | Modelo de Identidade, Autorização e Auditoria (substitui a ADR-0006) | Proposta |
+| [0055](ADR-0055-Primeira-Implementacao-De-Login-Usuario-Jwt-E-Toggle-Por-Ambiente) | Primeira implementação de login: `Usuario`, JWT e toggle por ambiente | Aceita e implementada (backend + frontend) |
+| [0056](ADR-0056-Versao-Da-Release-Vem-Do-Pom-E-Release-Automatica) | Versão da release vem do `pom.xml`, e a release no GitHub passa a ser automática | Aceita |
+| [0057](ADR-0057-Livro-De-Movimentacao-Do-Estoque-Da-Farmacia) | Livro de movimentação do estoque da Farmácia (auditoria de lotes) | Aceita e implementada |
+| [0058](ADR-0058-Tela-Da-Farmacia-Abas-Gaveta-Lateral-E-Livro-De-Estoque) | Tela da Farmácia: abas, gaveta lateral e livro de estoque | Aceita e implementada |
+| [0059](ADR-0059-Transferencia-De-Estoque-Entre-Unidades) | Transferência de estoque da Farmácia entre unidades | Revista pela 0061 |
+| [0060](ADR-0060-Uma-Remessa-Um-Lote-Por-Unidade) | Uma remessa, um lote por unidade | Aceita e implementada |
+| [0061](ADR-0061-Transferencia-Em-Duas-Etapas-Envio-E-Recebimento) | Transferência em duas etapas: envio, trânsito e recebimento conferido | Aceita e implementada |
+| [0062](ADR-0062-Registros-Clinicos-Imutaveis-Com-Retificacao) | Registros clínicos imutáveis, com retificação | Aceita e implementada |
+| [0063](ADR-0063-Tela-Atendimentos-Do-Agendamento-Ao-Prontuario) | Tela Atendimentos: do agendamento ao prontuário, com acolhimento | Aceita e implementada |
+| [0064](ADR-0064-Administracao-De-Medicamento-Enfermagem-E-Farmacia) | Administração de medicamento: checagem de enfermagem ligada à Farmácia | Aceita e implementada |
+| [0065](ADR-0065-Profissional-Preenchido-A-Partir-Do-Login) | Profissional preenchido a partir do login | Aceita e implementada |
+| [0066](ADR-0066-Papeis-Permissoes-E-Escopo-Por-Unidade) | Papéis, permissões e escopo por unidade | Aceita e implementada (fatia 1 de 3) |
+| [0067](ADR-0067-Autorizacao-Aplicada-Nas-Rotas-E-No-Escopo) | Autorização aplicada nas rotas e no escopo da unidade | Aceita e implementada (fatia 2 de 3; toggle desligado) |
+| [0068](ADR-0068-Tela-Usuarios-E-Perfis) | Tela Usuários & Perfis e menu conforme as permissões | Aceita e implementada (fatia 3 de 3) |
+| [0069](ADR-0069-Troca-De-Senha-E-Senha-Provisoria) | Troca de senha e senha provisória | Aceita e implementada |
+| [0070](ADR-0070-Trilha-De-Auditoria) | Trilha de auditoria: registro | Aceita e implementada (fatia 1 de 2) |
+| [0071](ADR-0071-Consulta-Da-Trilha-De-Auditoria) | Consulta da trilha de auditoria | Aceita e implementada (fatia 2 de 2) |
+| [0072](ADR-0072-Tela-Profissionais-A-Partir-Do-Prototipo) | Tela Profissionais a partir do protótipo | Aceita e implementada (padronização do RH, 1 de 3) |
+| [0073](ADR-0073-Catalogos-De-Rh-Em-Telas-Com-Abas) | Catálogos de RH agrupados em telas com o layout recente | Aceita e implementada (padronização do RH, 2 de 3) |
+| [0074](ADR-0074-Telas-Do-Administrativo-Agrupadas) | Telas do Administrativo agrupadas com o layout recente | Aceita e implementada |
+| [0075](ADR-0075-Cabecalho-Do-Perfil-Do-Profissional) | Cabeçalho do perfil do profissional no estilo do cartão | Aceita e implementada (padronização do RH, 3 de 3) |
+| [0076](ADR-0076-Prontuario-Por-Vinculo-Assistencial) | Prontuário por vínculo assistencial e acesso justificado | Aceita e implementada (atrás de toggle, desligado) |
+| [0077](ADR-0077-Testes-De-Frontend-Com-Robot-Framework) | Testes de frontend com Robot Framework | Aceita e implementada (base e primeiras telas) |
+| [0078](ADR-0078-Sessoes-Encerradas-Na-Hora) | Sessões encerradas na hora: versão de sessão no token | Aceita e implementada |
+| [0079](ADR-0079-Acoes-Escondidas-Sem-Permissao) | Telas só oferecem as ações que o perfil permite | Aceita e implementada |
+| [0080](ADR-0080-Restricoes-De-Enum-Atualizadas-Na-Subida) | Restrições de enum atualizadas na subida | Substituída pela ADR-0090 |
+| [0081](ADR-0081-Recuperacao-De-Senha-Por-Email) | Recuperação de senha por e-mail | Aceita e implementada (desligada até haver SMTP) |
+| [0082](ADR-0082-Exportacao-E-Retencao-Da-Auditoria) | Exportação e retenção da trilha de auditoria | Aceita e implementada |
+| [0083](ADR-0083-Edicao-De-Catalogos-De-Rh-E-Responsaveis-Por-Setor) | Edição de catálogos de RH e responsáveis por setor | Aceita e implementada |
+| [0084](ADR-0084-Abas-Do-Perfil-No-Padrao-Novo-Dados-A-Ajustes) | Abas do perfil do profissional no padrão novo (Dados a Ajustes) | Aceita e implementada |
+| [0085](ADR-0085-Abas-Do-Perfil-No-Padrao-Novo-Afastamentos-A-Sst) | Abas do perfil do profissional no padrão novo (Afastamentos a SST) | Aceita e implementada |
+| [0086](ADR-0086-Abas-Do-Perfil-No-Padrao-Novo-Treinamentos-A-Historico) | Abas do perfil do profissional no padrão novo (Treinamentos a Histórico) | Aceita e implementada |
+| [0087](ADR-0087-Regulacao-Do-Acesso-Backend) | Regulação do acesso: backend | Aceita e implementada |
+| [0088](ADR-0088-Regulacao-Do-Acesso-Tela) | Regulação do acesso: tela | Aceita e implementada |
+| [0089](ADR-0089-Regulacao-Agendamento-Desfecho-E-Vinculo) | Regulação do acesso: agendamento, desfecho e vínculo | Aceita e implementada |
+| [0090](ADR-0090-Migracoes-Versionadas-Com-Flyway) | Migrações versionadas com Flyway | Aceita e implementada |
+| [0091](ADR-0091-Agenda-Do-Profissional) | Agenda do profissional | Aceita e implementada |
+| [0092](ADR-0092-Agenda-Do-Profissional-Tela) | Agenda do profissional: tela | Aceita e implementada |
+| [0093](ADR-0093-Laboratorio-Backend) | Laboratório assistencial: backend | Aceita e implementada |
+| [0094](ADR-0094-Laboratorio-Tela) | Laboratório assistencial: tela | Aceita e implementada |
+| [0095](ADR-0095-Laboratorio-Prontuario-Laudo-Recoleta) | Laboratório assistencial: resultados no prontuário, laudo e recoleta | Aceita e implementada |
+| [0096](ADR-0096-Alertas-Da-Auditoria) | Alertas da auditoria: detecção e análise | Aceita e implementada |
+| [0097](ADR-0097-Alertas-Da-Auditoria-Tela) | Alertas da auditoria: tela | Aceita e implementada |
+| [0098](ADR-0098-Leitos-E-Internacao-Backend) | Leitos e internação: backend | Aceita e implementada (parte 1 de 3) |
+| [0099](ADR-0099-Leitos-E-Internacao-Tela) | Leitos e internação: tela | Aceita e implementada (parte 2 de 3) |
+| [0100](ADR-0100-Leitos-E-Internacao-Prontuario) | Leitos e internação: prontuário e vínculo assistencial | Aceita e implementada |
+| [0101](ADR-0101-Equipamentos-De-Saude-Backend) | Equipamentos de Saúde: backend | Aceita e implementada (parte 1 de 2) |
+| [0102](ADR-0102-Equipamentos-De-Saude-Tela) | Equipamentos de Saúde: tela | Aceita e implementada |
+| [0103](ADR-0103-Equipes-Backend) | Equipes de saúde: backend | Aceita e implementada (parte 1 de 4) |
+| [0104](ADR-0104-Equipes-Tela) | Equipes de saúde: tela | Aceita e implementada (parte 2 de 4) |
+| [0105](ADR-0105-Escalas-Backend) | Escalas: backend | Aceita e implementada (parte 3 de 4) |
+| [0106](ADR-0106-Escalas-Tela) | Escalas: tela | Aceita e implementada (parte 4 de 4) |
+| [0107](ADR-0107-Escalas-Intervalo-E-Modelos-De-Jornada) | Escalas: intervalo no turno e modelos de jornada | Aceita e implementada |
+| [0108](ADR-0108-Territorio-E-Adscricao) | Território e Adscrição: domínio próprio | Aceita e implementada (F1 a F4 nas ADRs 0125 a 0129) |
+| [0109](ADR-0109-Programas-Acoes-E-Linhas-De-Cuidado) | Programas, Ações e Linhas de Cuidado: domínio próprio | Aceita (desenho; P1 a P4 nas ADRs 0118, 0119, 0133 e 0132; P5 e P6 a fazer) |
+| [0110](ADR-0110-Vigilancia-Em-Saude) | Vigilância em Saúde: domínio próprio (e Imunização reservada como #24) | Aceita (desenho; V1 na ADR-0124, V2 nas ADRs 0130 e 0131, V3 a V5 a fazer) |
+| [0111](ADR-0111-Saude-Bucal) | Saúde Bucal: domínio assistencial especializado | Aceita (desenho; SB1 a SB4 nas ADRs 0134 a 0139, SB5 a fazer) |
+| [0112](ADR-0112-Saude-Mental) | Saúde Mental: domínio de atenção psicossocial | Aceita (desenho; SM1 a SM4 nas ADRs 0120 a 0123; SM5 e SM6 a fazer) |
+| [0113](ADR-0113-Emergencias-E-Desastres) | Gestão de Emergências e Desastres: coordenação extraordinária | Aceita (desenho; implementação nas fatias E1 a E6) |
+| [0114](ADR-0114-Comunicacao-E-Educacao-Em-Saude) | Comunicação e Educação em Saúde: domínio futuro | Aceita (desenho; implementação nas fatias C1 a C6) |
+| [0115](ADR-0115-Modelo-Operacional-Dos-Equipamentos) | Modelo Operacional dos Equipamentos e reconciliação do mapa (#29 a #31) | Aceita (desenho; MO1 na ADR-0117, MO2 a MO4 a fazer) |
+| [0116](ADR-0116-Marco-Mapa-De-Dominios-Fechado) | Marco: mapa de domínios fechado e regra para novos domínios | Aceita |
+| [0117](ADR-0117-Modelo-Operacional-Perfis-E-Capacidades) | Modelo operacional: perfis e capacidades da unidade (MO1) | Aceita e implementada |
+| [0118](ADR-0118-Programas-Catalogo) | Programas de saúde: catálogo (P1) | Aceita e implementada |
+| [0119](ADR-0119-Programas-Acompanhamento) | Programas de saúde: acompanhamento programático (P2) | Aceita e implementada |
+| [0120](ADR-0120-Saude-Mental-Base) | Saúde Mental: base (SM1) | Aceita e implementada |
+| [0121](ADR-0121-Saude-Mental-Pts-Intervencoes) | Saúde Mental: PTS, intervenções e rede de apoio (SM2) | Aceita e implementada |
+| [0122](ADR-0122-Saude-Mental-Rede) | Saúde Mental: rede de atenção (SM4) | Aceita e implementada |
+| [0123](ADR-0123-Saude-Mental-Risco-Crise) | Saúde Mental: risco com histórico, crise e internação psiquiátrica (SM3) | Aceita e implementada |
+| [0124](ADR-0124-Vigilancia-Epidemiologica-Fundacao) | Vigilância epidemiológica: fundação (V1) | Aceita e implementada |
+| [0125](ADR-0125-Territorio-Fundacao) | Território: fundação (F1) | Aceita e implementada |
+| [0126](ADR-0126-Territorio-Mapa) | Território: mapa (F2) | Aceita e implementada |
+| [0127](ADR-0127-Cadastro-Territorial) | Território: imóvel, domicílio e família (F3a) | Aceita e implementada |
+| [0128](ADR-0128-Adscricao-E-Cobertura) | Território: adscrição e cobertura (F3b) | Aceita e implementada |
+| [0129](ADR-0129-Escopo-Territorial) | Território: escopo territorial de acesso (F4) | Aceita e implementada (atrás de toggle, desligado) |
+| [0130](ADR-0130-Vigilancia-Contatos-Local-E-Mapa) | Vigilância: contatos, local do caso e mapa (V2a) | Aceita e implementada |
+| [0131](ADR-0131-Vigilancia-Surto-E-Medidas) | Vigilância: surto e medidas de controle (V2b) | Aceita e implementada |
+| [0132](ADR-0132-Programas-Acoes-Programaticas) | Programas: ações programáticas (P4) | Aceita e implementada |
+| [0133](ADR-0133-Programas-Campanhas) | Programas: campanhas (P3) | Aceita e implementada |
+| [0134](ADR-0134-Saude-Bucal-Base) | Saúde Bucal: especialidade no atendimento e avaliação odontológica (SB1) | Aceita e implementada |
+| [0135](ADR-0135-Saude-Bucal-Odontograma) | Saúde Bucal: odontograma com histórico (SB2) | Aceita e implementada |
+| [0136](ADR-0136-Saude-Bucal-Procedimento-Odontologico) | Saúde Bucal: catálogo de procedimentos e procedimento odontológico (SB3a) | Aceita e implementada |
+| [0137](ADR-0137-Saude-Bucal-Plano-De-Tratamento) | Saúde Bucal: plano de tratamento (SB3b) | Aceita e implementada |
+| [0138](ADR-0138-Saude-Bucal-Encaminhamento-Pela-Regulacao) | Saúde Bucal: encaminhamento odontológico pela Regulação (SB4a) | Aceita e implementada |
+| [0139](ADR-0139-Saude-Bucal-Tratamento-Protetico) | Saúde Bucal: tratamento protético (SB4b) | Aceita e implementada |
 
-As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de
-reconciliação em cada página. Prioridade de implementação combinada: 0003 (arquitetura), 0006
-(segurança) e 0007 (deploy) antes de novos domínios de negócio; 0008 (front-end) é a de menor
-prioridade.
+As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 
-As ADRs 0013 a 0029 documentam o módulo de RH (backend Fases 0-9 + frontend fatias 1-9), construído
-inteiro na branch `developer` e ainda não promovido a `qaa`/`homologacao`/`main`. Rastreado também
-no Jira sob o épico AQUAQE-274 ("Módulo de RH").
+As ADRs 0030 a 0037 formam o roadmap do Setor Administrativo. 0030-0036 (Fases 1-6) já foram implementadas; 0037 (Fase 7+) ainda não — ver [`docs/administrativo/ESCOPO-ADMINISTRATIVO.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md) para o contexto completo e a ordem de implementação planejada.
 
-As ADRs 0030 a 0037 documentam o Setor Administrativo Adaptativo — um núcleo administrativo único
-e configurável (Setor → Perfil → Capacidade → Processo), reutilizável por qualquer tipo de unidade
-de saúde sem duplicar entidades do RH. Nenhuma fase implementada ainda; vivem também na branch
-`developer`. Sem épico Jira próprio até o momento — ver
-[ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
-para o roadmap completo.
+As ADRs 0040 a 0046 formam a onda Operação Assistencial (`Paciente`, `Atendimento`, `Agendamento`, `Consulta`, `Procedimento`, `Prontuário` e suas telas de frontend) — backend e frontend completos — ver [`docs/assistencia/ESCOPO-ASSISTENCIA.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/assistencia/ESCOPO-ASSISTENCIA.md) para o estado atual. As ADRs 0047 e 0048 formam o início do domínio Enfermagem (`Triagem`, `EvolucaoEnfermagem`), reaproveitando a mesma agregação de Prontuário — ver [`docs/enfermagem/ESCOPO-ENFERMAGEM.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/enfermagem/ESCOPO-ENFERMAGEM.md) para o estado atual. As ADRs 0049 a 0051 formam o início do domínio seguinte, Farmácia (`Medicamento`, `Lote`, `Dispensacao`), que desbloqueia `AdministracaoDeMedicamento` em Enfermagem — ver [`docs/farmacia/ESCOPO-FARMACIA.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/farmacia/ESCOPO-FARMACIA.md) para o estado atual; a ADR-0057 acrescenta o livro de movimentação do estoque (`MovimentacaoFarmacia`: entrada, dispensação, perda e ajuste de inventário imutáveis, com trava contra venda dupla), revendo o contador simples da ADR-0050; a ADR-0058 é a tela da Farmácia (abas de estoque, dispensações, medicamentos e livro de estoque, com gaveta lateral compartilhada); a ADR-0059 acrescenta a transferência de estoque entre unidades (saída e entrada ligadas no livro, lote da mesma remessa no destino); a ADR-0060 garante uma remessa por unidade (entrada soma no lote existente, trava da unidade, índice único e incorporação auditável de duplicados antigos); a ADR-0061 torna a transferência auditável em duas etapas (envio em trânsito, recebimento conferido por outro profissional com divergência registrada, ou cancelamento com estorno). A ADR-0062 torna imutáveis os registros clínicos (triagem, evolução, consulta e procedimento): correção vira retificação com motivo, o desfecho do procedimento vira evento próprio, e o atendimento ganha resumo clínico e fecha o agendamento de origem. A ADR-0063 junta Atendimentos, Agendamentos, Consultas, Procedimentos e Prontuário numa tela só (abas + atendimento em gaveta larga), com Acolhimento indo direto para a triagem. A ADR-0064 liga Enfermagem e Farmácia: a checagem do medicamento prescrito (administrado com lote, dose e via, ou não administrado com motivo) baixa o lote da unidade pelo livro, com estorno na retificação, e aparece na aba Medicação. A ADR-0065 abre a frente de identidade: `GET /auth/eu` informa quem está logado e o profissional de mesmo CPF, e as telas preenchem a matrícula dos registros com ele. A ADR-0066 implementa papéis, permissões e escopo por unidade (fatia 1 de 3): catálogo de 22 permissões e 8 papéis padrão semeados (técnico de enfermagem sem classificação de risco nem evolução; administrador da plataforma sem dado de saúde), atribuição com escopo herdado pela hierarquia e revogação auditável, e o cálculo de autorização — ainda sem exigir permissão nas rotas (fatia 2) e sem a tela Usuários & Perfis (fatia 3). A ADR-0067 é a fatia 2: permissão por rota (negado por padrão), escopo da unidade nos serviços e nas listagens, retificação só pelo autor ou supervisão, recebimento de transferência só no destino e concessão dentro do próprio escopo — atrás do toggle `app.security.authorization.enabled`, desligado em todos os ambientes até os acessos serem concedidos. A ADR-0068 fecha a frente com a tela Usuários & Perfis (protótipo `Usuarios.html`: usuários, perfis com a matriz de permissões por módulo, concessão e revogação por escopo), o cadastro e o desbloqueio de usuário, e o menu que só mostra o que as permissões liberam quando a autorização está ligada. A ADR-0070 abre a Auditoria: um evento imutável por alteração, por leitura do detalhe de dado de saúde ou pessoal, por recusa (403) e por login, com quem, quando, registro, paciente, unidade e origem — sem guardar conteúdo; a ADR-0071 dá a consulta (tela Auditoria com filtros, "Quem acessou" no atendimento, permissão `AUDITORIA.CONSULTAR` fora de todos os perfis padrão, escopo por unidade e a própria consulta registrada). A ADR-0069 acrescenta a troca da própria senha e a senha provisória (cadastro e redefinição pela administração exigem troca no primeiro acesso; até lá a API só atende /auth). A ADR-0072 começa a padronizar as telas de RH pelo protótipo `Profissionais.html`: quadro em cartões ou lista com categoria pelo conselho, lotação e afastamento vigentes (`GET /profissional/quadro`), e cadastro e desligamento em gavetas da mesma tela. A ADR-0073 agrupa os catálogos de RH em Cargos & salários, Benefícios, Desenvolvimento e Recrutamento (abas, indicadores, subpáginas e cadastros em gaveta) e refaz a Folha de pagamento no mesmo layout — o menu de RH cai para 6 itens. A ADR-0074 faz o mesmo no Administrativo: Setores ganha a aba Responsabilidades, Capacidades, Processos, Perfis e Perfil por tipo de unidade viram a tela Modelo administrativo, e Necessidades de pessoal é refeita — o menu cai de 7 para 3 itens. A ADR-0075 fecha a padronização do RH com o cabeçalho do perfil do profissional no estilo do cartão (categoria, situação, lotação vigente e jornada), sem mexer nas 13 abas. A ADR-0076 resolve a pendência da ADR-0054 sobre acesso contextual: o prontuário completo passa a exigir vínculo assistencial (atendimento na unidade, profissional do atendimento ou do agendamento), com "quebra de vidro" — acesso justificado por 4 horas, auditado como `ACESSO_JUSTIFICADO` — e a permissão `PRONTUARIO.CONSULTAR_SEM_VINCULO` fora dos papéis padrão, atrás do toggle `app.security.prontuario-por-vinculo.enabled`. Para ligar a exigência num ambiente, siga o guia [`docs/acesso/GUIA-LIGAR-AUTORIZACAO.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/acesso/GUIA-LIGAR-AUTORIZACAO.md). A ADR-0052 redesenha a tela de Pacientes (fase F7 da onda Assistência, ver `ESCOPO-ASSISTENCIA.md`) com o layout lista+painel de detalhe e o padrão "Em breve" para seções sem backend ainda. A ADR-0053 reconcilia o levantamento de ~30 equipamentos de saúde (base CNES) trazido pelo usuário — generaliza o critério de 4 pontos da ADR-0037 para toda a plataforma (quando um equipamento novo vira valor de `TipoUnidadeDeSaude`, capacidade catalogada ou especialização de domínio própria), sem implementar nenhum equipamento novo — ver [`../MAPA-DE-EQUIPAMENTOS-DE-SAUDE.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/MAPA-DE-EQUIPAMENTOS-DE-SAUDE.md). A ADR-0054 formaliza o modelo de Identidade, Autorização e Auditoria (RBAC + escopo organizacional + catálogo de permissões como dado + auditoria enriquecida), substituindo o modelo de 4 roles fixas da ADR-0006 — decisão de forma apenas, implementação continua adiada até revisitar antes de produção com dado real de paciente (ADR-0039). A ADR-0055 implementa `Usuario`, login por CPF/matrícula, JWT, o toggle `app.security.enabled` por ambiente e a tela de Login (backend + frontend) — sem RBAC granular ainda. O toggle já está ligado no overlay `dev` (requer o `Secret` `app-secrets` provisionado no cluster); `qaa`/`homologacao`/`prod` ligam quando o usuário decidir promover cada ambiente.
 
-Ver também [[DER-Atual]] (schema real implementado hoje) e [[DER-Futuro-Proposto]] (modelo de
-dados clínico futuro/proposto).
+Ver também [`DER-atual.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/DER-atual.md) (schema real implementado hoje, corrigido pela ADR-0053 para refletir os 12 valores reais de `TipoUnidadeDeSaude`), [`DER.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/DER.md) (modelo de dados clínico, revisado pela ADR-0039, com apêndice expandido pela ADR-0053), [`../MAPA-DE-DOMINIOS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/MAPA-DE-DOMINIOS.md) (mapa dos 31 itens da plataforma inteira e ordem de implementação) e [`../MAPA-DE-EQUIPAMENTOS-DE-SAUDE.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/MAPA-DE-EQUIPAMENTOS-DE-SAUDE.md) (levantamento completo de equipamentos de saúde).

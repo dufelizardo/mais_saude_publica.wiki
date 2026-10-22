@@ -1,5 +1,7 @@
 # 0007 — Estratégia de deploy com Docker e CI/CD (proposta futura)
 
+> Espelho de [`docs/adr/0007-deploy-docker.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0007-deploy-docker.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Proposto — **não implementado**. O repositório tem um `Dockerfile` real (restaurado pela ADR 0001) mas não há `docker-compose.yml` nem pipeline de CI/CD hoje.

@@ -1,5 +1,7 @@
 # 0029 — Listagem de profissionais e edição de contato
 
+> Espelho de [`docs/adr/0029-listagem-e-edicao-de-contato-do-profissional.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0029-listagem-e-edicao-de-contato-do-profissional.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
@@ -7,7 +9,7 @@ Aceita e implementada.
 ## Contexto
 
 Continuando o levantamento endpoint-a-uso do módulo RH (o mesmo tipo de auditoria que abriu a
-fatia 9 — ver [[ADR-0028-Fatia-9-Beneficios]]), desta vez focado especificamente em
+fatia 9 — ver [ADR-0028](ADR-0028-Fatia-9-Beneficios)), desta vez focado especificamente em
 `Profissional`: de 5 endpoints, 2 não tinham nenhuma tela consumindo — `GET /profissional/`
 (listar todos) e `PATCH /profissional/contato/{cpf}` (atualizar e-mail/telefone/endereço). O
 usuário classificou isso como gap real ("vai fazer falta no futuro"), não como "endpoint aceitável
@@ -74,7 +76,7 @@ seu grupo (provavelmente "Pessoas", junto de Cadastrar/Desligar/Perfil/Folha).
 
 ## Referências
 
-- [[ADR-0028-Fatia-9-Beneficios]] — mesma prática de auditoria endpoint-a-uso que
+- [ADR-0028](ADR-0028-Fatia-9-Beneficios) — mesma prática de auditoria endpoint-a-uso que
   originou esta decisão.
-- [[ADR-0017-Matricula-Automatica-CPF-Nao-Unico]] — contrato de
+- [ADR-0017](ADR-0017-Matricula-Automatica-CPF-Nao-Unico) — contrato de
   `des-habilitar`/matrícula do `Profissional`, para contexto do controller.

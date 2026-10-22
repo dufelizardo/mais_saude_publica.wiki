@@ -1,22 +1,22 @@
 # 0018 — App shell de navegação e decisões de frontend da fatia 1 do módulo de RH
 
+> Espelho de [`docs/adr/0018-app-shell-e-decisoes-de-frontend-do-modulo-rh.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0018-app-shell-e-decisoes-de-frontend-do-modulo-rh.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
 
 ## Contexto
 
-Com o backend do módulo de RH completo (Fases 0-9, ver
-[MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/MODELO-RH.md)), o
-usuário pediu para estudar o design system já existente em `modelo_front/` (13 mockups estáticos,
-não versionados no repositório) e trouxe um documento próprio, a "Especificação Funcional das Telas
-do Domínio de RH", com a lista de telas propostas e a ordem recomendada de construção (seção 16
-daquele documento, "Diretriz de evolução"). Esse documento — colado na conversa, não anexado ao
-repositório — foi a fonte real da tabela de lacunas de backend (endpoints de edição faltando em
-Categoria salarial/Cargo/Regra de anuênio, cálculo de composição remuneratória ainda não
-implementado, etc.) e da ordem de implementação por fatias adotada a partir daqui. Essa análise só
-existia num arquivo de plano local (fora do repositório) até esta ADR — é um dos dois problemas de
-documentação que esta ADR corrige.
+Com o backend do módulo de RH completo (Fases 0-9, ver [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/MODELO-RH.md)), o
+usuário pediu para estudar o design system já existente em `modelo_front/` (13 mockups estáticos)
+e trouxe um documento próprio, a "Especificação Funcional das Telas do Domínio de RH", com a lista
+de telas propostas e a ordem recomendada de construção (seção 16 daquele documento, "Diretriz de
+evolução"). Esse documento — colado na conversa, não anexado ao repositório — foi a fonte real da
+tabela de lacunas de backend (endpoints de edição faltando em Categoria salarial/Cargo/Regra de
+anuênio, cálculo de composição remuneratória ainda não implementado, etc.) e da ordem de
+implementação por fatias adotada a partir daqui. Essa análise só existia num arquivo de plano local
+(fora do repositório) até esta ADR — é um dos dois problemas de documentação que esta ADR corrige.
 
 A primeira fatia entregue (Categorias salariais, Cargos, Tabela salarial, Regras de anuênio) foi
 construída **sem** o menu de navegação lateral que aparece em praticamente todo mockup interno do
@@ -129,6 +129,34 @@ mockup, em vez de reabrir o arquivo e conferir o markup exato de cada peça.
   `.page-head` (são formulários simples, sem precedente direto no mockup — mesmo valor aplicado
   por consistência).
 
+## Melhoria pós-implementação (2026-09-25)
+
+Com 3 grupos de menu (Recursos Humanos, Administrativo, Assistência) e 30+ itens ao todo, o usuário
+pediu um acordeão: clicar no rótulo de um grupo expande/recolhe a lista de páginas dele, clicar de
+novo esconde. `.nav-group__label` (antes um `<div>` estático) virou um `<button>` com
+`[attr.aria-expanded]` e um chevron SVG que gira -90° quando recolhido (`.nav-group__chevron`,
+`transition: transform`); os `<a>` de cada grupo ficam dentro de um `@if (estaExpandido(nome))` no
+`AppShell`. Estado vive num `signal<ReadonlySet<string>>` no próprio `AppShell` (todos os grupos
+começam expandidos, igual ao visual anterior) — não precisa de `localStorage`, porque o `AppShell`
+nunca é destruído entre navegações dentro da mesma sessão, então o estado sobrevive sozinho a
+trocar de página.
+
+## Melhoria pós-implementação (2026-09-26)
+
+Durante o redesenho da tela de Pacientes (ADR-0052), surgiu o padrão "constrói tudo do mockup,
+marca como 'Em breve' o que não tem dado/funcionalidade real por trás" — usado ali pros KPIs,
+filtros e abas sem backend. A mesma pergunta apareceu pra topbar do app shell: o mockup original
+(`Usuarios.html`/`Profissionais.html`, mesma família que originou este app shell) tem ícones de
+notificação e configurações que a decisão original desta ADR deixou de fora, junto com busca
+global e o indicador "dados ao vivo".
+
+Decisão: **notificações e configurações entram como ícones "em breve"** (`.top-btn`, `disabled`,
+`title="Em breve"`) na topbar — mesmo raciocínio da ADR-0052, baixo custo, dois botões simples.
+**Busca global e "dados ao vivo" continuam de fora**, porque a lacuna ali não é só "falta dado", é
+falta de infraestrutura inteira (busca cruzando múltiplos domínios; atualização em tempo real via
+websocket/polling) — categoria diferente das outras pendências "em breve" já registradas no
+projeto, e que mereceria sua própria decisão se/quando chegar a vez.
+
 ## Consequências
 
 **Positivas**
@@ -146,12 +174,11 @@ mockup, em vez de reabrir o arquivo e conferir o markup exato de cada peça.
 
 ## Referências
 
-- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/MODELO-RH.md),
-  [ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/ESCOPO-RH.md)
-  — desenho e roadmap do módulo de RH (branch `developer`, ainda não promovido).
-- [[ADR-0008-Frontend-Angular]] — escolha de Angular; [[ADR-0016-Deploy-Frontend-Dev]] — deploy do frontend em dev.
+- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/MODELO-RH.md), [ESCOPO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/ESCOPO-RH.md) — desenho e roadmap do
+  módulo de RH.
+- [ADR-0008](ADR-0008-Frontend-Angular) — escolha de Angular; ADR-0016 — deploy do frontend em dev.
 - `modelo_front/Usuarios.html` e `modelo_front/Profissionais.html` — fonte do padrão de shell
-  (`.app`/`.sidebar`/`.topbar`) portado nesta ADR (mockups não versionados no repositório).
-- [PADRAO-TELAS-INTERNAS.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/frontend/PADRAO-TELAS-INTERNAS.md)
-  — referência viva de classes/tokens corretos pra telas internas, criada a partir das correções
-  desta ADR, pra consultar antes de construir qualquer tela nova.
+  (`.app`/`.sidebar`/`.topbar`) portado nesta ADR.
+- [PADRAO-TELAS-INTERNAS.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/frontend/PADRAO-TELAS-INTERNAS.md) — referência viva de classes/
+  tokens corretos pra telas internas, criada a partir das correções desta ADR, pra consultar antes
+  de construir qualquer tela nova.

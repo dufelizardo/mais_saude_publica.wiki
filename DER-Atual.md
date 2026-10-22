@@ -1,5 +1,7 @@
 # DER (Diagrama Entidade-Relacionamento) — Modelo ATUAL implementado
 
+> **Desatualizada:** este DER é o da v1.0. O esquema atual está nas migrações do Flyway ([`src/main/resources/db/migration`](https://github.com/dufelizardo/mais_saude_publica/tree/main/src/main/resources/db/migration)).
+
 **Data:** 2026-09-06
 **Versão:** 1.0 (reflete o código em `src/main/java/com/edufelizardo/maissaudepublica/models/`)
 

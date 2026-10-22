@@ -1,5 +1,7 @@
 # 0002 — Modelar a hierarquia de 4 níveis como uma única entidade autorreferenciada
 
+> Espelho de [`docs/adr/0002-modelar-hierarquia-como-entidade-unica-autorreferenciada.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0002-modelar-hierarquia-como-entidade-unica-autorreferenciada.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita (decisão já implementada — este ADR documenta retroativamente uma escolha que nunca havia sido registrada).

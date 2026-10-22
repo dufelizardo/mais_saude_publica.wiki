@@ -1,20 +1,20 @@
 # 0037 — Critério para especialização administrativa
 
+> Espelho de [`docs/adr/0037-criterio-para-especializacao-administrativa.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0037-criterio-para-especializacao-administrativa.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Proposta.
 
 ## Contexto
 
-O documento-fonte (ver
-[ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)),
-na sua Regra 7 ("especialização somente quando houver comportamento realmente diferente") e na
-seção 29 ("ADR — Especializações Administrativas"), pede um critério explícito para decidir quando
-uma diferença entre equipamentos deve virar capacidade/configuração
-([[ADR-0032-Catalogo-Capacidades-Administrativas]]/[[ADR-0033-Processos-Administrativos]]) e quando
-exige uma especialização real de domínio (ex.: Gestão de Leitos, Internação, Centro Cirúrgico,
-Laboratório clínico, Coleta — mencionados na seção 4 do documento-fonte como assistenciais, fora do
-escopo administrativo inicial).
+O documento-fonte (ver [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)), na
+sua Regra 7 ("especialização somente quando houver comportamento realmente diferente") e na seção
+29 ("ADR — Especializações Administrativas"), pede um critério explícito para decidir quando uma
+diferença entre equipamentos deve virar capacidade/configuração (ADR-0032/0033) e quando exige uma
+especialização real de domínio (ex.: Gestão de Leitos, Internação, Centro Cirúrgico, Laboratório
+clínico, Coleta — mencionados na seção 4 do documento-fonte como assistenciais, fora do escopo
+administrativo inicial).
 
 Sem esse critério registrado, cada capacidade nova viraria uma decisão ad-hoc, com risco de
 inflar o núcleo administrativo com condicionais por tipo de unidade — exatamente o que a Regra 6 do
@@ -25,8 +25,7 @@ documento-fonte (e a motivação original de toda a proposta) busca evitar.
 Critério de 4 pontos, registrado como governança (não como mecanismo técnico):
 
 1. Se a diferença entre equipamentos pode ser expressa como "processo habilitado ou não" (dado),
-   fica em `CapacidadeAdministrativa`/`ProcessoAdministrativo`
-   ([[ADR-0032-Catalogo-Capacidades-Administrativas]]/[[ADR-0033-Processos-Administrativos]]).
+   fica em `CapacidadeAdministrativa`/`ProcessoAdministrativo` (ADR-0032/0033).
 2. Se a diferença exige comportamento de negócio novo — novas regras de cálculo, novo ciclo de
    vida, entidades com relacionamentos próprios (ex.: um leito tem estados; uma internação tem
    admissão/alta) — não cabe em configuração; é uma **especialização de domínio**, com suas
@@ -34,7 +33,7 @@ Critério de 4 pontos, registrado como governança (não como mecanismo técnico
    "interruptor"; a especialização é o comportamento atrás dele).
 3. Especialização nova só é implementada quando houver requisito funcional real — não antecipar
    Gestão de Leitos/Centro Cirúrgico/Laboratório clínico agora (Etapa 7 do roadmap em
-   [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)).
+   [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)).
 4. Nenhuma especialização deve exigir condicional por tipo de unidade dentro do código do núcleo
    administrativo (`Setor`/`Perfil`/`Capacidade`) — ela vive ao lado, referenciando o núcleo, nunca
    dentro dele.
@@ -61,7 +60,7 @@ cumprindo a Regra 6 do documento-fonte.
 
 ## Referências
 
-- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
-- [[ADR-0030-Setor-Administrativo]]
-- [[ADR-0032-Catalogo-Capacidades-Administrativas]]
-- [[ADR-0033-Processos-Administrativos]]
+- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
+- [ADR-0030](ADR-0030-Setor-Administrativo)
+- [ADR-0032](ADR-0032-Catalogo-Capacidades-Administrativas)
+- [ADR-0033](ADR-0033-Processos-Administrativos)

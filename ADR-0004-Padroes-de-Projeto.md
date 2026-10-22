@@ -1,5 +1,7 @@
 # 0004 — Adoção de padrões de projeto: Factory, Builder, Strategy, Repository (proposta futura)
 
+> Espelho de [`docs/adr/0004-adocao-padroes-projeto.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0004-adocao-padroes-projeto.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Proposto — depende da ADR 0003 (Clean Architecture) ser adotada primeiro. Não implementado.

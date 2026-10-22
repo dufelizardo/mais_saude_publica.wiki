@@ -1,19 +1,21 @@
 # 0013 — Implementar o 5º nível (Unidade de Saúde) e o vínculo de supervisão regional
 
+> Espelho de [`docs/adr/0013-implementar-5-nivel-unidade-de-saude-e-supervisao-regional.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0013-implementar-5-nivel-unidade-de-saude-e-supervisao-regional.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
 
 ## Contexto
 
-A [[ADR-0009-Esferas-de-Gestao-do-SUS]] já tinha decidido formalizar um 5º nível hierárquico, "Unidade de Saúde" (UBS/Hospital),
+A ADR-0009 já tinha decidido formalizar um 5º nível hierárquico, "Unidade de Saúde" (UBS/Hospital),
 vinculado como filho de **Municipal**, mas só a renomeação dos 4 níveis existentes (Federal/
 Estadual/Municipal/Regional) tinha sido executada — o 5º nível ficou registrado como decisão, não
 como código.
 
 Ao retomar esse trabalho, um estudo externo sobre o domínio (feito em outra ferramenta, buscando
 avaliar separar "estrutura organizacional" de "unidades de saúde" e adicionar um módulo de RH —
-ver [[ADR-0014-Modulo-Profissional-RH]]) propôs uma regra de negócio diferente: a unidade de saúde subordinada à
+ver ADR-0014) propôs uma regra de negócio diferente: a unidade de saúde subordinada à
 **Administração Regional**, não à Municipal. Isso contradizia diretamente a ADR-0009 já aceita.
 Confrontado o estudo com o código e a ADR real, a decisão do usuário foi:
 
@@ -54,7 +56,7 @@ generalizar a classe-base para `getTiposAceitos(): List<TipoUnidadeDeSaude>`.
   AbstractHierarquicoService<UnidadeSaudeResponseDto>` (`getTiposAceitos() → List.of(UBS,
   HOSPITAL)`), `UnidadeDeSaudeUnidadeController` em `/api/v1/unidade-saude/` (tag "Unidade de
   Saúde"), com os mesmos 8 endpoints dos demais níveis mais dois exclusivos: `PATCH
-  supervisao-regional/{nome}` e `PATCH responsavel/{nome}` (este último documentado na [[ADR-0014-Modulo-Profissional-RH]]).
+  supervisao-regional/{nome}` e `PATCH responsavel/{nome}` (este último documentado na ADR-0014).
 
 ## Trade-offs considerados
 

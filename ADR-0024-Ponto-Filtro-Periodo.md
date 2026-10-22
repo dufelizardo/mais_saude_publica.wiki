@@ -1,5 +1,7 @@
 # 0024 — Ponto com filtro de período (fatia 6a)
 
+> Espelho de [`docs/adr/0024-ponto-com-filtro-de-periodo.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0024-ponto-com-filtro-de-periodo.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada. **Atualizada** — a decisão de "aba só consulta" (seção "Aba Ponto no
@@ -8,7 +10,7 @@ fim deste documento.
 
 ## Contexto
 
-Fatia 2 ([[ADR-0020-Tela-Central-Profissional]]) deixou "Ponto" deliberadamente fora: `GET .../profissional/{matricula}`
+Fatia 2 (ADR-0020) deixou "Ponto" deliberadamente fora: `GET .../profissional/{matricula}`
 devolvia tudo, sem filtro, e uma lista crua de todos os registros de ponto de um profissional
 (potencialmente anos de entradas/saídas) não agrega valor real. A decisão registrada foi esperar
 a fatia 6, que resolve exatamente isso.
@@ -24,8 +26,8 @@ tudo) — não quebra nenhum uso existente. Com os dois, filtra `dataHora` entre
 
 ### Aba "Ponto" no perfil, agora que o filtro existe
 
-Segue o mesmo padrão de aba do perfil ([[ADR-0020-Tela-Central-Profissional]]) — form de período (De/Até) + tabela. Sem
-form de registro: lançar ponto manualmente por um formulário web não é o fluxo real (é tipicamente
+Segue o mesmo padrão de aba do perfil (ADR-0020) — form de período (De/Até) + tabela. Sem form de
+registro: lançar ponto manualmente por um formulário web não é o fluxo real (é tipicamente
 automatizado — relógio de ponto, app, biometria), e não foi pedido; a aba é só de consulta.
 
 ## Trade-offs considerados
@@ -38,7 +40,7 @@ automatizado — relógio de ponto, app, biometria), e não foi pedido; a aba é
 **Endpoint separado só pra período (rejeitada)**
 - ✅ Assinatura mais "limpa" (sempre exige os dois parâmetros).
 - ❌ Rejeitada: duplicaria a query, sem ganho real — o padrão de parâmetro opcional já é usado em
-  outros pontos do projeto (ex.: `dataDesligamento` no `des-habilitar`, [[ADR-0017-Matricula-Automatica-CPF-Nao-Unico]]).
+  outros pontos do projeto (ex.: `dataDesligamento` no `des-habilitar`, ADR-0017).
 
 ## Consequências
 
@@ -80,5 +82,5 @@ O usuário pediu para reverter isso parcialmente:
 
 ## Referências
 
-- [[ADR-0020-Tela-Central-Profissional]] — decisão original de deixar Ponto de fora
+- [ADR-0020](ADR-0020-Tela-Central-Profissional) — decisão original de deixar Ponto de fora
   até ter filtro.

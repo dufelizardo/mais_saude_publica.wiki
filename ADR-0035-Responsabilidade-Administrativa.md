@@ -1,13 +1,14 @@
 # 0035 — Responsabilidade administrativa separada da lotação
 
+> Espelho de [`docs/adr/0035-responsabilidade-administrativa-separada-da-lotacao.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0035-responsabilidade-administrativa-separada-da-lotacao.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada (Fase 6 — [PR #191](https://github.com/dufelizardo/mais_saude_publica/pull/191)).
 
 ## Contexto
 
-O documento-fonte (ver
-[ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)),
+O documento-fonte (ver [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)),
 seção 20, distingue lotação (onde o profissional está alocado) de responsabilidade (o que ele
 responde por — ex.: um profissional lotado na Administração pode ser especificamente "Fiscal de
 Contrato" ou "Gestão de Patrimônio"). Essa é a Regra 4 do documento: "lotação não é
@@ -22,10 +23,9 @@ documento-fonte.
 ## Decisão
 
 - Nova entidade `ResponsabilidadeAdministrativa`: `uuid`, `profissional` (`@ManyToOne Profissional`,
-  FK direta por matrícula — ver [[ADR-0034-Integracao-Administrativo-RH]]), `setor`
-  (`@ManyToOne Setor`, obrigatório — único alvo possível até que recursos administrativos existam,
-  Etapa 7), `tipo` (texto livre, ex.: "Fiscal de Contrato"), `descricao` (opcional), `dataInicio`,
-  `dataFim` (nullable = vigente).
+  FK direta por matrícula — ver ADR-0034), `setor` (`@ManyToOne Setor`, obrigatório — único alvo
+  possível até que recursos administrativos existam, Etapa 7), `tipo` (texto livre, ex.: "Fiscal de
+  Contrato"), `descricao` (opcional), `dataInicio`, `dataFim` (nullable = vigente).
 - Regra de vigência: como `AjusteIndividual`, permite **múltiplas** `ResponsabilidadeAdministrativa`
   vigentes simultâneas para o mesmo profissional.
 - Encerrar uma responsabilidade é sempre preencher `dataFim` — nunca deletar o registro, preservando
@@ -56,8 +56,9 @@ nullable para cobrir esse segundo tipo de alvo.
 
 ## Referências
 
-- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
-- [[ADR-0030-Setor-Administrativo]] — `Setor` como possível alvo da responsabilidade.
-- [[ADR-0034-Integracao-Administrativo-RH]] — FK direta a `Profissional`.
-- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/rh/MODELO-RH.md) —
-  padrão de `AjusteIndividual` reaproveitado aqui.
+- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
+- [ADR-0030](ADR-0030-Setor-Administrativo) — `Setor` como possível
+  alvo da responsabilidade.
+- [ADR-0034](ADR-0034-Integracao-Administrativo-RH) — FK direta a
+  `Profissional`.
+- [MODELO-RH.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/rh/MODELO-RH.md) — padrão de `AjusteIndividual` reaproveitado aqui.

@@ -1,19 +1,20 @@
 # 0032 — Catálogo de capacidades administrativas
 
+> Espelho de [`docs/adr/0032-catalogo-de-capacidades-administrativas.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0032-catalogo-de-capacidades-administrativas.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada (Fase 2 — [PR #183](https://github.com/dufelizardo/mais_saude_publica/pull/183)).
 
 ## Contexto
 
-O documento-fonte (ver
-[ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md))
+O documento-fonte (ver [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md))
 define `CapacidadeAdministrativa` como uma funcionalidade/competência administrativa (ex.:
 `PATRIMONIO`, `ESTOQUE`, `COMPRAS`, `GESTAO_DE_LEITOS`) que pode estar disponível para uma unidade,
-associada a um `PerfilAdministrativo` ([[ADR-0031-Perfil-Administrativo]]).
+associada a um `PerfilAdministrativo` (ADR-0031).
 
 É importante deixar explícito: o projeto não tem hoje nenhum mecanismo de autenticação ou
-autorização implementado (a [[ADR-0006-Seguranca-JWT]] é "Proposto — não implementado"). Existe
+autorização implementado (a ADR-0006, sobre segurança/JWT, é "Proposto — não implementado"). Existe
 risco de confundir "capacidade habilitada para uma unidade" com "permissão de um usuário" — são
 conceitos ortogonais e não devem ser fundidos nesta decisão.
 
@@ -23,9 +24,9 @@ conceitos ortogonais e não devem ser fundidos nesta decisão.
 - Associação N:N entre `PerfilAdministrativo` e `CapacidadeAdministrativa` (tabela de junção).
 - `CapacidadeAdministrativa` é um **catálogo/feature-toggle de domínio** — determina se uma
   funcionalidade/processo administrativo está disponível para o tipo de unidade, não quem pode
-  acessá-la. Quando o projeto implementar autenticação/autorização ([[ADR-0006-Seguranca-JWT]]), os
-  dois mecanismos permanecem separados: capacidade decide "isso existe para esta unidade",
-  autorização decidiria "este usuário pode operar isso".
+  acessá-la. Quando o projeto implementar autenticação/autorização (ADR-0006), os dois mecanismos
+  permanecem separados: capacidade decide "isso existe para esta unidade", autorização decidiria
+  "este usuário pode operar isso".
 - O catálogo inicial de capacidades (lista da seção 13 do documento-fonte) entra como **dado seed**
   em tabela, não como enum Java fixo — para que uma capacidade nova possa ser adicionada sem
   alteração de código/deploy.
@@ -45,9 +46,8 @@ conceitos ortogonais e não devem ser fundidos nesta decisão.
 
 ## Consequências
 
-**Positivas**: o catálogo evolui por dado, sem deploy; serve de base para a
-[[ADR-0033-Processos-Administrativos]] e para uma futura tela de administração de
-perfis/capacidades.
+**Positivas**: o catálogo evolui por dado, sem deploy; serve de base para a ADR-0033 (processos) e
+para uma futura tela de administração de perfis/capacidades.
 
 **Negativas / pendências**: exige eventualmente uma rotina/tela de administração do catálogo (fora
 do escopo deste ADR); regras de unicidade de código e de quem pode alterar o catálogo ainda não
@@ -55,7 +55,7 @@ foram definidas — ficam para a implementação.
 
 ## Referências
 
-- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/developer/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
-- [[ADR-0031-Perfil-Administrativo]]
-- [[ADR-0006-Seguranca-JWT]] — nota de não-confusão entre capacidade (catálogo/domínio) e
+- [ESCOPO-ADMINISTRATIVO.md](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/administrativo/ESCOPO-ADMINISTRATIVO.md)
+- [ADR-0031](ADR-0031-Perfil-Administrativo)
+- [ADR-0006](ADR-0006-Seguranca-JWT) — nota de não-confusão entre capacidade (catálogo/domínio) e
   autorização (ainda não implementada).

@@ -1,5 +1,7 @@
 # 0012 — Infraestrutura local (home-lab K3s) para os 4 ambientes
 
+> Espelho de [`docs/adr/0012-infraestrutura-local-k3s-homelab.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0012-infraestrutura-local-k3s-homelab.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 **Implementada.** Concluída em 2026-09-10: SO instalado, rede configurada, k3s + MetalLB +
@@ -34,10 +36,10 @@ SSH — ainda não implementada. Esta ADR-0012 não substitui a ADR-0007 por com
 parte de containerização (`Dockerfile`, build via `pipeline.yml`), mas troca o destino do deploy
 via SSH por um cluster K3s local para os ambientes não-produtivos.
 
-O deploy de produção via Render (`deploy-prod.yml`, ver ADR-0010) provavelmente não existe mais —
-era como o usuário publicava em 2024 e ele mesmo indicou que a conta/serviço deve ter expirado.
-Isso não é resolvido aqui: fica registrado como pendência em aberto se `main`/produção também
-migra para este home-lab ou se um novo destino de deploy em nuvem é escolhido depois.
+O deploy de produção via Render (`deploy-prod.yml`, ver ADR-0010) era como o usuário publicava em 2024.
+**Removido em 2026-10-01:** produção é o ambiente `prod` deste home-lab (`mais-saude.local`), atualizado
+pelo ArgoCD a partir da `main`, como os outros. O workflow foi desligado e apagado, e o secret
+`RENDER_DEPLOY_URL` deixou de ser usado.
 
 ## Decisão
 
@@ -160,6 +162,14 @@ minimizar risco de conflito com o DHCP do modem (Sagemcom F@ST 3895; não foi po
 range exato do DHCP dele, então optou-se por uma faixa improvável de colidir em vez de aguardar
 essa confirmação). Se algum conflito de IP aparecer no futuro, revisar essa faixa.
 
+**Lição aprendida (2026-09-21):** o hosts do frontend (`frontend-<ambiente>.mais-saude.local`,
+adicionado quando o deploy do frontend foi expandido de `dev` para os 4 ambientes) tem que ganhar
+uma entrada nova no arquivo `hosts` de cada máquina a cada vez que um host novo é criado —
+não é automático. Causou 404 real em `frontend.mais-saude.local` (prod) porque a entrada ficou de
+fora quando as de `frontend-dev`/`frontend-qaa`/`frontend-homologacao` foram adicionadas. Editar
+`C:\Windows\System32\drivers\etc\hosts` exige PowerShell/prompt como Administrador — não dá para
+automatizar via uma sessão sem privilégio elevado.
+
 ### GitOps
 
 Manifests do Kubernetes (Deployment, Service, Ingress, ConfigMap, Secret) organizados em
@@ -187,6 +197,12 @@ Dois problemas reais apareceram só com o cluster de verdade, não eram previsí
    valer), em `k8s/base/deployment-app.yaml`.
 
 Depois dessas duas correções, `qaa`, `homologacao` e `prod` subiram de primeira, sem crash loop.
+
+3. **Reinício do servidor em 2026-10-01: 180 s não bastaram.** As APIs dos 4 ambientes, mais o projeto
+   `lonewolf` que passou a dividir o servidor, subiram juntas sobre o disco mecânico. Cada API morta pelo
+   `startupProbe` recomeçava a corrida: `prod` e `qaa` só subiram depois de 11 e 12 reinícios, e `dev` e
+   `homologacao` ficaram fora por mais de uma hora. O `startupProbe` passou para `failureThreshold: 120`
+   (até 10 min). Isso só atrasa a desistência; com a API no ar, readiness e liveness seguem iguais.
 
 ## Passo a passo de provisionamento
 
@@ -250,6 +266,5 @@ Concluído em 2026-09-10:
   revisar para um DNS local (Pi-hole ou similar).
 - Publicar imagens em `ghcr.io` exige que o repositório continue público, ou configurar
   autenticação de pull no cluster se ele se tornar privado no futuro.
-- Destino de deploy de produção (`main`) fica em aberto — hoje o ambiente `prod` deste home-lab
-  está no ar (`mais-saude.local`), mas o Render antigo nunca foi formalmente desativado/substituído
-  como destino de produção "real" (fora da rede de casa); decidir isso separadamente.
+- ~~Destino de deploy de produção (`main`) em aberto~~ — decidido em 2026-10-01: produção é o `prod` deste
+  home-lab, e o deploy no Render (`deploy-prod.yml`) foi removido.

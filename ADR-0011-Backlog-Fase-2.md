@@ -1,5 +1,7 @@
 # 0011 — Backlog de melhorias de branching/pipeline (Fase 2)
 
+> Espelho de [`docs/adr/0011-fase-2-melhorias-de-pipeline-e-branching.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0011-fase-2-melhorias-de-pipeline-e-branching.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Proposta — backlog em andamento. O item "aprovação obrigatória para terceiros" (ex-Grupo B) já

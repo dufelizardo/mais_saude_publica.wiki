@@ -1,5 +1,7 @@
 # 0026 — Histórico funcional consolidado (fatia 7)
 
+> Espelho de [`docs/adr/0026-historico-funcional-consolidado.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0026-historico-funcional-consolidado.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita e implementada.
@@ -52,5 +54,5 @@ original (Treinamento, SST, Recrutamento, Avaliação) sem telas específicas pe
 
 ## Referências
 
-- [[ADR-0020-Tela-Central-Profissional]] — tela onde esta aba vive e de onde vêm os
+- [ADR-0020](ADR-0020-Tela-Central-Profissional) — tela onde esta aba vive e de onde vêm os
   sinais reaproveitados.

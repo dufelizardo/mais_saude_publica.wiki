@@ -1,5 +1,7 @@
 # 0001 — Restaurar e refatorar o código apagado, em vez de reescrever do zero
 
+> Espelho de [`docs/adr/0001-restaurar-e-refatorar-em-vez-de-reescrever.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/adr/0001-restaurar-e-refatorar-em-vez-de-reescrever.md). O repositório é a fonte da verdade: se algo divergir, vale o arquivo de lá.
+
 ## Status
 
 Aceita.
