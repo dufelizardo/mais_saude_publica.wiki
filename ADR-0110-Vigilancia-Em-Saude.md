@@ -4,8 +4,11 @@
 
 ## Status
 
-Aceita. **Desenho, sem implementação.** A implementação vem nas fatias V1 a V5, cada uma com ADR própria. O detalhe
-está em [`vigilancia/MODELO-VIGILANCIA.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/vigilancia/MODELO-VIGILANCIA.md).
+Aceita. **Desenho**; cada fatia tem ADR própria. Implementadas: V1 (vigilância epidemiológica) na
+[ADR-0124](ADR-0124-Vigilancia-Epidemiologica-Fundacao), V2a (contatos, local e mapa) na
+[ADR-0130](ADR-0130-Vigilancia-Contatos-Local-E-Mapa) e V2b (surto e medidas) na
+[ADR-0131](ADR-0131-Vigilancia-Surto-E-Medidas); V3 a V5 vêm depois. O detalhe está em
+[`vigilancia/MODELO-VIGILANCIA.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/vigilancia/MODELO-VIGILANCIA.md).
 
 ## Contexto
 

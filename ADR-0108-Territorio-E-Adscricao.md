@@ -4,8 +4,10 @@
 
 ## Status
 
-Aceita. **Desenho, sem implementação.** A implementação vem nas fatias F1 a F4, cada uma com ADR própria. O detalhe
-está em [`territorio/MODELO-TERRITORIO.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/territorio/MODELO-TERRITORIO.md).
+Aceita e implementada por inteiro nas fatias F1 a F4: ADRs [0125](ADR-0125-Territorio-Fundacao),
+[0126](ADR-0126-Territorio-Mapa), [0127](ADR-0127-Cadastro-Territorial), [0128](ADR-0128-Adscricao-E-Cobertura) e
+[0129](ADR-0129-Escopo-Territorial) (o escopo territorial fica atrás de interruptor). O detalhe está em
+[`territorio/MODELO-TERRITORIO.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/territorio/MODELO-TERRITORIO.md).
 
 ## Contexto
 

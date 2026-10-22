@@ -17,7 +17,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | ADR | Título | Status |
 |---|---|---|
 | [0001](ADR-0001-Restaurar-e-Refatorar) | Restaurar e refatorar o código apagado, em vez de reescrever do zero | Aceita |
-| [0002](ADR-0002-Hierarquia-Autorreferenciada) | Modelar a hierarquia de 4 níveis como entidade única autorreferenciada | Aceita |
+| [0002](ADR-0002-Hierarquia-Autorreferenciada) | Modelar a hierarquia de 4 níveis como entidade única autorreferenciada | Aceita e implementada |
 | [0003](ADR-0003-Clean-Architecture) | Adoção de Clean Architecture | Proposto |
 | [0004](ADR-0004-Padroes-de-Projeto) | Adoção de padrões de projeto (Factory, Builder, Strategy, Repository) | Proposto |
 | [0005](ADR-0005-Separacao-Dominio-JPA) | Separação entre entidades de domínio e entidades JPA | Proposto |
@@ -25,53 +25,53 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0007](ADR-0007-Deploy-Docker) | Estratégia de deploy com Docker e CI/CD | Proposto |
 | [0008](ADR-0008-Frontend-Angular) | Escolha de front-end: Angular + TypeScript | Aceita (parcialmente implementada; testes substituídos pela 0077) |
 | [0009](ADR-0009-Esferas-de-Gestao-do-SUS) | Renomear a hierarquia genérica (Zero/Um/Dois/Três) para as esferas de gestão do SUS (Federal/Estadual/Municipal/Regional) + criar o nível Unidade de Saúde | Aceita (parcialmente implementada) |
-| [0010](ADR-0010-Fluxo-de-Branches-e-Pipeline) | Fluxo de branches (developer → qaa → homologacao → main) com pipeline de gate no GitHub Actions + troca de MySQL para PostgreSQL | Aceita |
+| [0010](ADR-0010-Fluxo-de-Branches-e-Pipeline) | Fluxo de branches (developer → qaa → homologacao → main) com pipeline de gate no GitHub Actions + troca de MySQL para PostgreSQL | Aceita e implementada |
 | [0011](ADR-0011-Backlog-Fase-2) | Backlog de melhorias de branching/pipeline (Fase 2): PAT dedicado, feature/fix/hotfix, aprovações obrigatórias, testes de performance | Proposta |
-| [0012](ADR-0012-Infraestrutura-Local-K3s) | Infraestrutura local (home-lab K3s + ArgoCD) para os 4 ambientes, resolvendo a pendência de URL persistente em QA/Homologação | Proposta |
-| [0013](ADR-0013-Quinto-Nivel-Unidade-Saude) | Implementar o 5º nível (Unidade de Saúde) e o vínculo de supervisão regional | Aceita |
-| [0014](ADR-0014-Modulo-Profissional-RH) | Módulo Profissional/RH com vínculo fraco resolvido por reconciliação | Aceita |
-| [0015](ADR-0015-Pin-Imagens-SHA-ArgoCD) | Pinar imagens por SHA para sincronização automática do ArgoCD (sem SSH/restart manual) | Aceita |
-| [0016](ADR-0016-Deploy-Frontend-Dev) | Deploy do front-end Angular no ambiente dev, em host separado | Aceita (escopo: dev) |
-| [0017](ADR-0017-Matricula-Automatica-CPF-Nao-Unico) | Número de matrícula automático e CPF deixa de ser único em Profissional | Aceita |
-| [0018](ADR-0018-App-Shell-Frontend-RH) | App shell de navegação e decisões de frontend da fatia 1 do módulo de RH | Aceita |
-| [0019](ADR-0019-Vincular-Cargo-Lotacao-Cadastro) | Vincular cargo e lotação (e portanto salário) no cadastro de profissional | Aceita |
-| [0020](ADR-0020-Tela-Central-Profissional) | Tela central do Profissional (fatia 2) | Aceita |
-| [0021](ADR-0021-Fluxo-Transferencia-Lotacao) | Fluxo de transferência de lotação embutido no perfil, sem tela própria (fatia 3) | Aceita |
-| [0022](ADR-0022-Composicao-Remuneratoria) | Endpoint calculado de composição remuneratória (fatia 4) | Aceita |
-| [0023](ADR-0023-Afastamentos-Licencas-Perfil) | Afastamentos e Licenças no perfil (fatia 5) | Aceita |
-| [0024](ADR-0024-Ponto-Filtro-Periodo) | Ponto com filtro de período (fatia 6a) | Aceita |
-| [0025](ADR-0025-Folha-Pagamento-Competencia) | Folha de pagamento por competência (fatia 6b, fecha a fatia 6) | Aceita |
-| [0026](ADR-0026-Historico-Funcional-Consolidado) | Histórico funcional consolidado (fatia 7) | Aceita |
-| [0027](ADR-0027-Fatia-8-Treinamento-Avaliacao-SST-Recrutamento) | Fatia 8: Treinamento, Avaliação, SST, Recrutamento | Aceita |
-| [0028](ADR-0028-Fatia-9-Beneficios) | Fatia 9: Benefícios (+ endpoint `encerrar` de AdesaoBeneficio) | Aceita |
-| [0029](ADR-0029-Listagem-Edicao-Contato-Profissional) | Listagem de profissionais e edição de contato | Aceita |
-| [0030](ADR-0030-Setor-Administrativo) | Setor Administrativo e relação com Unidade de Saúde | Aceita |
-| [0031](ADR-0031-Perfil-Administrativo) | Perfil Administrativo por tipo de unidade | Aceita |
-| [0032](ADR-0032-Catalogo-Capacidades-Administrativas) | Catálogo de capacidades administrativas | Aceita |
-| [0033](ADR-0033-Processos-Administrativos) | Processos administrativos por capacidade | Aceita |
-| [0034](ADR-0034-Integracao-Administrativo-RH) | Integração Administrativo ↔ RH sem duplicar Profissional | Aceita |
-| [0035](ADR-0035-Responsabilidade-Administrativa) | Responsabilidade administrativa separada da lotação | Aceita |
-| [0036](ADR-0036-Necessidade-de-Pessoal) | Necessidade de pessoal encaminhada ao RH | Aceita |
+| [0012](ADR-0012-Infraestrutura-Local-K3s) | Infraestrutura local (home-lab K3s + ArgoCD) para os 4 ambientes, resolvendo a pendência de URL persistente em QA/Homologação | Aceita e implementada (2026-09-10) |
+| [0013](ADR-0013-Quinto-Nivel-Unidade-Saude) | Implementar o 5º nível (Unidade de Saúde) e o vínculo de supervisão regional | Aceita e implementada |
+| [0014](ADR-0014-Modulo-Profissional-RH) | Módulo Profissional/RH com vínculo fraco resolvido por reconciliação | Aceita e implementada |
+| [0015](ADR-0015-Pin-Imagens-SHA-ArgoCD) | Pinar imagens por SHA para sincronização automática do ArgoCD (sem SSH/restart manual) | Aceita e implementada |
+| [0016](ADR-0016-Deploy-Frontend-Dev) | Deploy do front-end Angular no ambiente dev, em host separado | Aceita e implementada (dev, qaa, homologacao e prod) |
+| [0017](ADR-0017-Matricula-Automatica-CPF-Nao-Unico) | Número de matrícula automático e CPF deixa de ser único em Profissional | Aceita e implementada |
+| [0018](ADR-0018-App-Shell-Frontend-RH) | App shell de navegação e decisões de frontend da fatia 1 do módulo de RH | Aceita e implementada |
+| [0019](ADR-0019-Vincular-Cargo-Lotacao-Cadastro) | Vincular cargo e lotação (e portanto salário) no cadastro de profissional | Aceita e implementada |
+| [0020](ADR-0020-Tela-Central-Profissional) | Tela central do Profissional (fatia 2) | Aceita e implementada |
+| [0021](ADR-0021-Fluxo-Transferencia-Lotacao) | Fluxo de transferência de lotação embutido no perfil, sem tela própria (fatia 3) | Aceita e implementada |
+| [0022](ADR-0022-Composicao-Remuneratoria) | Endpoint calculado de composição remuneratória (fatia 4) | Aceita e implementada |
+| [0023](ADR-0023-Afastamentos-Licencas-Perfil) | Afastamentos e Licenças no perfil (fatia 5) | Aceita e implementada |
+| [0024](ADR-0024-Ponto-Filtro-Periodo) | Ponto com filtro de período (fatia 6a) | Aceita e implementada |
+| [0025](ADR-0025-Folha-Pagamento-Competencia) | Folha de pagamento por competência (fatia 6b, fecha a fatia 6) | Aceita e implementada |
+| [0026](ADR-0026-Historico-Funcional-Consolidado) | Histórico funcional consolidado (fatia 7) | Aceita e implementada |
+| [0027](ADR-0027-Fatia-8-Treinamento-Avaliacao-SST-Recrutamento) | Fatia 8: Treinamento, Avaliação, SST, Recrutamento | Aceita e implementada |
+| [0028](ADR-0028-Fatia-9-Beneficios) | Fatia 9: Benefícios (+ endpoint `encerrar` de AdesaoBeneficio) | Aceita e implementada |
+| [0029](ADR-0029-Listagem-Edicao-Contato-Profissional) | Listagem de profissionais e edição de contato | Aceita e implementada |
+| [0030](ADR-0030-Setor-Administrativo) | Setor Administrativo e relação com Unidade de Saúde | Aceita e implementada |
+| [0031](ADR-0031-Perfil-Administrativo) | Perfil Administrativo por tipo de unidade | Aceita e implementada |
+| [0032](ADR-0032-Catalogo-Capacidades-Administrativas) | Catálogo de capacidades administrativas | Aceita e implementada |
+| [0033](ADR-0033-Processos-Administrativos) | Processos administrativos por capacidade | Aceita e implementada |
+| [0034](ADR-0034-Integracao-Administrativo-RH) | Integração Administrativo ↔ RH sem duplicar Profissional | Aceita e implementada |
+| [0035](ADR-0035-Responsabilidade-Administrativa) | Responsabilidade administrativa separada da lotação | Aceita e implementada |
+| [0036](ADR-0036-Necessidade-de-Pessoal) | Necessidade de pessoal encaminhada ao RH | Aceita e implementada |
 | [0037](ADR-0037-Criterio-Especializacao-Administrativa) | Critério para especialização administrativa | Proposta |
-| [0038](ADR-0038-App-Shell-Dinamico-E-Telas-De-Frontend-Do-Setor-Administrativo) | App shell dinâmico e decisões de frontend do Setor Administrativo | Aceita |
+| [0038](ADR-0038-App-Shell-Dinamico-E-Telas-De-Frontend-Do-Setor-Administrativo) | App shell dinâmico e decisões de frontend do Setor Administrativo | Aceita e implementada |
 | [0039](ADR-0039-Mapa-De-Dominios-E-Prioridades-De-Arquitetura) | Mapa de domínios do Mais Saúde Pública e prioridades de arquitetura | Aceita |
-| [0040](ADR-0040-Paciente-Primeira-Entidade-Da-Assistencia) | Paciente: primeira entidade da onda Assistência | Aceita |
-| [0041](ADR-0041-Atendimento-Registra-Entrada-Do-Paciente-Na-Rede) | Atendimento registra a entrada do paciente na rede | Aceita |
-| [0042](ADR-0042-Agendamento-Independente-Do-Atendimento) | Agendamento, independente do Atendimento | Aceita |
-| [0043](ADR-0043-Consulta-Registrada-Durante-O-Atendimento) | Consulta registrada durante o Atendimento | Aceita |
+| [0040](ADR-0040-Paciente-Primeira-Entidade-Da-Assistencia) | Paciente: primeira entidade da onda Assistência | Aceita e implementada |
+| [0041](ADR-0041-Atendimento-Registra-Entrada-Do-Paciente-Na-Rede) | Atendimento registra a entrada do paciente na rede | Aceita e implementada |
+| [0042](ADR-0042-Agendamento-Independente-Do-Atendimento) | Agendamento, independente do Atendimento | Aceita e implementada |
+| [0043](ADR-0043-Consulta-Registrada-Durante-O-Atendimento) | Consulta registrada durante o Atendimento | Aceita e implementada |
 | [0044](ADR-0044-Procedimento-Realizado-Durante-A-Consulta) | Procedimento realizado durante a Consulta | Aceita (estendida pela ADR-0136: também direto no atendimento) |
-| [0045](ADR-0045-Prontuario-Agregacao-De-Leitura) | Prontuário como agregação de leitura no backend | Aceita |
-| [0046](ADR-0046-Telas-De-Frontend-Da-Onda-Assistencia) | Telas de frontend da onda Assistência | Aceita |
-| [0047](ADR-0047-Triagem-Primeira-Entidade-Da-Enfermagem) | Triagem: primeira entidade do domínio Enfermagem | Aceita |
-| [0048](ADR-0048-Evolucao-De-Enfermagem-Segunda-Entidade-Da-Enfermagem) | Evolução de Enfermagem: segunda entidade do domínio Enfermagem | Aceita |
-| [0049](ADR-0049-Medicamento-Primeira-Entidade-Da-Farmacia) | Medicamento: primeira entidade do domínio Farmácia | Aceita |
-| [0050](ADR-0050-Lote-Segunda-Entidade-Da-Farmacia) | Lote: segunda entidade do domínio Farmácia | Aceita |
-| [0051](ADR-0051-Dispensacao-Terceira-Entidade-Da-Farmacia) | Dispensação: terceira entidade do domínio Farmácia | Aceita |
-| [0052](ADR-0052-Tela-De-Pacientes-Lista-Mais-Painel-De-Detalhe) | Tela de Pacientes: lista + painel de detalhe, com estados "Em breve" | Aceita |
+| [0045](ADR-0045-Prontuario-Agregacao-De-Leitura) | Prontuário como agregação de leitura no backend | Aceita e implementada |
+| [0046](ADR-0046-Telas-De-Frontend-Da-Onda-Assistencia) | Telas de frontend da onda Assistência | Aceita e implementada |
+| [0047](ADR-0047-Triagem-Primeira-Entidade-Da-Enfermagem) | Triagem: primeira entidade do domínio Enfermagem | Aceita e implementada |
+| [0048](ADR-0048-Evolucao-De-Enfermagem-Segunda-Entidade-Da-Enfermagem) | Evolução de Enfermagem: segunda entidade do domínio Enfermagem | Aceita e implementada |
+| [0049](ADR-0049-Medicamento-Primeira-Entidade-Da-Farmacia) | Medicamento: primeira entidade do domínio Farmácia | Aceita e implementada |
+| [0050](ADR-0050-Lote-Segunda-Entidade-Da-Farmacia) | Lote: segunda entidade do domínio Farmácia | Aceita e implementada |
+| [0051](ADR-0051-Dispensacao-Terceira-Entidade-Da-Farmacia) | Dispensação: terceira entidade do domínio Farmácia | Aceita e implementada |
+| [0052](ADR-0052-Tela-De-Pacientes-Lista-Mais-Painel-De-Detalhe) | Tela de Pacientes: lista + painel de detalhe, com estados "Em breve" | Aceita e implementada |
 | [0053](ADR-0053-Criterio-De-Governanca-Para-Equipamentos-De-Saude) | Critério de governança para equipamentos de saúde (evitar lista plana em `TipoUnidadeDeSaude`) | Aceita (complementada pela 0115) |
 | [0054](ADR-0054-Modelo-De-Identidade-Autorizacao-E-Auditoria) | Modelo de Identidade, Autorização e Auditoria (substitui a ADR-0006) | Proposta |
 | [0055](ADR-0055-Primeira-Implementacao-De-Login-Usuario-Jwt-E-Toggle-Por-Ambiente) | Primeira implementação de login: `Usuario`, JWT e toggle por ambiente | Aceita e implementada (backend + frontend) |
-| [0056](ADR-0056-Versao-Da-Release-Vem-Do-Pom-E-Release-Automatica) | Versão da release vem do `pom.xml`, e a release no GitHub passa a ser automática | Aceita |
+| [0056](ADR-0056-Versao-Da-Release-Vem-Do-Pom-E-Release-Automatica) | Versão da release vem do `pom.xml`, e a release no GitHub passa a ser automática | Aceita e implementada |
 | [0057](ADR-0057-Livro-De-Movimentacao-Do-Estoque-Da-Farmacia) | Livro de movimentação do estoque da Farmácia (auditoria de lotes) | Aceita e implementada |
 | [0058](ADR-0058-Tela-Da-Farmacia-Abas-Gaveta-Lateral-E-Livro-De-Estoque) | Tela da Farmácia: abas, gaveta lateral e livro de estoque | Aceita e implementada |
 | [0059](ADR-0059-Transferencia-De-Estoque-Entre-Unidades) | Transferência de estoque da Farmácia entre unidades | Revista pela 0061 |
