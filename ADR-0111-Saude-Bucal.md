@@ -8,8 +8,8 @@ Aceita. **Desenho**; cada fatia tem ADR própria. Implementadas: SB1 (base) na [
 SB2 (odontograma) na [ADR-0135](ADR-0135-Saude-Bucal-Odontograma), SB3 (procedimento odontológico e plano de
 tratamento) nas ADRs [0136](ADR-0136-Saude-Bucal-Procedimento-Odontologico) e
 [0137](ADR-0137-Saude-Bucal-Plano-De-Tratamento) e SB4 (encaminhamento pela Regulação e prótese) nas ADRs
-[0138](ADR-0138-Saude-Bucal-Encaminhamento-Pela-Regulacao) e [0139](ADR-0139-Saude-Bucal-Tratamento-Protetico); a SB5
-vem depois. O detalhe está em [`saude-bucal/MODELO-SAUDE-BUCAL.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/saude-bucal/MODELO-SAUDE-BUCAL.md).
+[0138](ADR-0138-Saude-Bucal-Encaminhamento-Pela-Regulacao) e [0139](ADR-0139-Saude-Bucal-Tratamento-Protetico) e SB5
+(saúde bucal coletiva) na [ADR-0140](ADR-0140-Saude-Bucal-Coletiva): o domínio está completo. O detalhe está em [`saude-bucal/MODELO-SAUDE-BUCAL.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/saude-bucal/MODELO-SAUDE-BUCAL.md).
 
 ## Contexto
 
