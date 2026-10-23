@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0144-Bi-Situacao-Operacional]]
 - [[ADR-0143-Bi-Producao-Assistencial]]
 - [[ADR-0142-Indicadores-Bi-E-Gestao]]
 - [[ADR-0141-Programas-Metas-E-Indicadores]]
@@ -20,7 +21,6 @@
 - [[ADR-0137-Saude-Bucal-Plano-De-Tratamento]]
 - [[ADR-0136-Saude-Bucal-Procedimento-Odontologico]]
 - [[ADR-0135-Saude-Bucal-Odontograma]]
-- [[ADR-0134-Saude-Bucal-Base]]
 
 **Modelo de dados**
 - [[DER-Atual]]

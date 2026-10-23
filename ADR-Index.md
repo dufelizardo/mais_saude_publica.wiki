@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-10-23 (release v1.7.0, 143 ADRs).
+**Atualizado em:** 2026-10-23 (release v1.7.0, 144 ADRs).
 
 ## Índice
 
@@ -157,8 +157,9 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0139](ADR-0139-Saude-Bucal-Tratamento-Protetico) | Saúde Bucal: tratamento protético (SB4b) | Aceita e implementada |
 | [0140](ADR-0140-Saude-Bucal-Coletiva) | Saúde Bucal: saúde bucal coletiva (SB5) | Aceita e implementada |
 | [0141](ADR-0141-Programas-Metas-E-Indicadores) | Programas: metas e indicadores programáticos (P6) | Aceita e implementada |
-| [0142](ADR-0142-Indicadores-Bi-E-Gestao) | Indicadores, BI e Gestão: camada de leitura (domínio 19) | Aceita (desenho; BI1 na ADR-0143; BI2 a BI5 a fazer) |
+| [0142](ADR-0142-Indicadores-Bi-E-Gestao) | Indicadores, BI e Gestão: camada de leitura (domínio 19) | Aceita (desenho; BI1 e BI2 nas ADRs 0143 e 0144; BI3 a BI5 a fazer) |
 | [0143](ADR-0143-Bi-Producao-Assistencial) | Indicadores e BI: produção assistencial por unidade (BI1) | Aceita e implementada |
+| [0144](ADR-0144-Bi-Situacao-Operacional) | Indicadores e BI: situação operacional (BI2) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 
