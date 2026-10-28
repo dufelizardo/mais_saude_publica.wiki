@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0150-Imunizacao-Esavi]]
 - [[ADR-0149-Imunizacao-Cobertura-E-Campanhas]]
 - [[ADR-0148-Imunizacao-Sala-De-Vacina]]
 - [[ADR-0147-Imunizacao]]
@@ -20,7 +21,6 @@
 - [[ADR-0143-Bi-Producao-Assistencial]]
 - [[ADR-0142-Indicadores-Bi-E-Gestao]]
 - [[ADR-0141-Programas-Metas-E-Indicadores]]
-- [[ADR-0140-Saude-Bucal-Coletiva]]
 
 **Modelo de dados**
 - [[DER-Atual]]

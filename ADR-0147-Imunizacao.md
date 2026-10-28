@@ -5,8 +5,8 @@
 ## Status
 
 Aceita. **Desenho do domínio 24** (reservado pela [ADR-0110](ADR-0110-Vigilancia-Em-Saude)) e **I1 implementada**. As
-fatias I2 a I5 têm ADR própria quando entrarem: a I2 está na [ADR-0148](ADR-0148-Imunizacao-Sala-De-Vacina) e a I3
-na [ADR-0149](ADR-0149-Imunizacao-Cobertura-E-Campanhas).
+fatias I2 a I5 têm ADR própria quando entrarem: a I2 está na [ADR-0148](ADR-0148-Imunizacao-Sala-De-Vacina), a I3
+na [ADR-0149](ADR-0149-Imunizacao-Cobertura-E-Campanhas) e a I4 na [ADR-0150](ADR-0150-Imunizacao-Esavi).
 
 ## Contexto
 
@@ -49,7 +49,7 @@ na [ADR-0149](ADR-0149-Imunizacao-Cobertura-E-Campanhas).
 | **I1** · fundação ✅ | imunobiológicos, calendário, registro de dose (aplicada e transcrita), situação vacinal, caderneta do paciente e Sala de Vacina | — |
 | **I2** · sala de vacina e cadeia de frio ✅ ([ADR-0148](ADR-0148-Imunizacao-Sala-De-Vacina)) | capacidade "sala de vacina" (MO1); lotes por unidade com livro de movimentação (entrada, baixa na aplicação, perdas técnica e física; o remanejamento entre unidades ficou para depois); frasco aberto com validade; temperatura da câmara duas vezes ao dia e lotes sob suspeita na excursão | I1 |
 | **I3** · cobertura e campanhas ✅ ([ADR-0149](ADR-0149-Imunizacao-Cobertura-E-Campanhas)) | dose da campanha no andamento real da meta; cobertura vacinal, homogeneidade e taxa de abandono por vacina, unidade e território; busca ativa por microárea; vacinação na Sala de Situação | I1, adscrição (#21) |
-| **I4** · ESAVI | evento supostamente atribuível à vacinação, notificado pela Vigilância e ligado à dose | I1, V1 |
+| **I4** · ESAVI ✅ ([ADR-0150](ADR-0150-Imunizacao-Esavi)) | evento supostamente atribuível à vacinação, notificado pela Vigilância e ligado à dose | I1, V1 |
 | **I5** · SI-PNI/RNDS | envio das doses ao Ministério | domínio 20 |
 
 ## Decisão — a fatia I1
