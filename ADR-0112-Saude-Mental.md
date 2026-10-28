@@ -6,8 +6,8 @@
 
 Aceita. **Desenho**; cada fatia tem ADR própria. Implementadas: SM1 (base) na [ADR-0120](ADR-0120-Saude-Mental-Base),
 SM2 (PTS e intervenções) na [ADR-0121](ADR-0121-Saude-Mental-Pts-Intervencoes), SM4 (rede) na
-[ADR-0122](ADR-0122-Saude-Mental-Rede) e SM3 (risco e crise) na [ADR-0123](ADR-0123-Saude-Mental-Risco-Crise); SM5 e
-SM6 vêm depois. O detalhe está em [`saude-mental/MODELO-SAUDE-MENTAL.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/saude-mental/MODELO-SAUDE-MENTAL.md).
+[ADR-0122](ADR-0122-Saude-Mental-Rede), SM3 (risco e crise) na [ADR-0123](ADR-0123-Saude-Mental-Risco-Crise) e SM5
+(CAPS e RAPS) na [ADR-0153](ADR-0153-Saude-Mental-Caps-E-Raps); a SM6 vem depois. O detalhe está em [`saude-mental/MODELO-SAUDE-MENTAL.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/saude-mental/MODELO-SAUDE-MENTAL.md).
 
 ## Contexto
 
