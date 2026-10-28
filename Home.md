@@ -30,10 +30,10 @@ Sobre ela vêm o RH, o Setor Administrativo, o Modelo Operacional dos equipament
 
 ## Status do projeto
 
-- **Release em produção:** [v1.8.0](https://github.com/dufelizardo/mais_saude_publica/releases/tag/v1.8.0) (2026-10-27), a mesma nos quatro ambientes (`dev`, `qaa`, `homologacao` e `prod`), no home-lab K3s com ArgoCD.
+- **Release em produção:** [vv1.8.0](https://github.com/dufelizardo/mais_saude_publica/releases/tag/vv1.8.0) (2026-10-27), a mesma nos quatro ambientes (`dev`, `qaa`, `homologacao` e `prod`), no home-lab K3s com ArgoCD.
 - **O que cada domínio já tem e o que falta:** [`docs/STATUS-DOS-DOMINIOS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/STATUS-DOS-DOMINIOS.md), o registro vivo, atualizado a cada entrega.
 - **O mapa de domínios** (31 itens mais Documentos) está em [`docs/MAPA-DE-DOMINIOS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/MAPA-DE-DOMINIOS.md); o mapa está fechado em cobertura funcional ([ADR-0116](ADR-0116-Marco-Mapa-De-Dominios-Fechado)).
 - **Pendências e estado dos ambientes:** [`docs/PENDENCIAS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md).
-- **Decisões:** 146 ADRs no [[índice|ADR-Index]].
+- **Decisões:** 148 ADRs no [[índice|ADR-Index]].
 
-Na release v1.8.0 entraram o Modelo Operacional (MO1), Programas de Saúde (P1 a P4), Saúde Mental (SM1 a SM4), Vigilância em Saúde (V1 e V2), Território e Adscrição (F1 a F4) e Saúde Bucal (SB1 a SB4), com as migrações V11 a V32.
+Na release vv1.8.0 entraram o Modelo Operacional (MO1), Programas de Saúde (P1 a P4), Saúde Mental (SM1 a SM4), Vigilância em Saúde (V1 e V2), Território e Adscrição (F1 a F4) e Saúde Bucal (SB1 a SB4), com as migrações V11 a V32.
