@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0156-Emergencias-Nucleo]]
 - [[ADR-0155-Saude-Mental-Intersetorialidade-E-Indicadores]]
 - [[ADR-0154-Intersetorialidade]]
 - [[ADR-0153-Saude-Mental-Caps-E-Raps]]
@@ -20,7 +21,6 @@
 - [[ADR-0148-Imunizacao-Sala-De-Vacina]]
 - [[ADR-0147-Imunizacao]]
 - [[ADR-0146-Bi-Indicadores-Da-Rede]]
-- [[ADR-0145-Saude-Da-Aplicacao-Para-O-Kubernetes]]
 
 **Modelo de dados**
 - [[DER-Atual]]
