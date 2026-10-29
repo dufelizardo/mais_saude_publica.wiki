@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-10-27 (release vv1.8.0, 156 ADRs).
+**Atualizado em:** 2026-10-27 (release vv1.8.0, 157 ADRs).
 
 ## Índice
 
@@ -128,7 +128,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0110](ADR-0110-Vigilancia-Em-Saude) | Vigilância em Saúde: domínio próprio (e Imunização reservada como #24) | Aceita (desenho; V1 na ADR-0124, V2 nas ADRs 0130 e 0131, V3 a V5 a fazer) |
 | [0111](ADR-0111-Saude-Bucal) | Saúde Bucal: domínio assistencial especializado | Aceita e implementada (SB1 a SB5 nas ADRs 0134 a 0140) |
 | [0112](ADR-0112-Saude-Mental) | Saúde Mental: domínio de atenção psicossocial | Aceita (desenho; SM1 a SM4 nas ADRs 0120 a 0123, SM5 na 0153 e SM6 na 0155; domínio completo) |
-| [0113](ADR-0113-Emergencias-E-Desastres) | Gestão de Emergências e Desastres: coordenação extraordinária | Aceita (desenho; E1 na 0156 e E2 na 0157; E3 a E6 a fazer) |
+| [0113](ADR-0113-Emergencias-E-Desastres) | Gestão de Emergências e Desastres: coordenação extraordinária | Aceita (desenho; E1 a E3 nas ADRs 0156 a 0158; E4 a E6 a fazer) |
 | [0114](ADR-0114-Comunicacao-E-Educacao-Em-Saude) | Comunicação e Educação em Saúde: domínio futuro | Aceita (desenho; implementação nas fatias C1 a C6) |
 | [0115](ADR-0115-Modelo-Operacional-Dos-Equipamentos) | Modelo Operacional dos Equipamentos e reconciliação do mapa (#29 a #31) | Aceita (desenho; MO1 na ADR-0117, MO2 a MO4 a fazer) |
 | [0116](ADR-0116-Marco-Mapa-De-Dominios-Fechado) | Marco: mapa de domínios fechado e regra para novos domínios | Aceita |
@@ -172,6 +172,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0155](ADR-0155-Saude-Mental-Intersetorialidade-E-Indicadores) | Saúde Mental: intersetorialidade e indicadores (SM6) | Aceita e implementada |
 | [0156](ADR-0156-Emergencias-Nucleo) | Emergências e Desastres: núcleo (E1) | Aceita e implementada |
 | [0157](ADR-0157-Emergencias-Contingencia) | Emergências e Desastres: plano de contingência e ativação (E2) | Aceita e implementada |
+| [0158](ADR-0158-Emergencias-Coordenacao) | Emergências e Desastres: ações, mobilização e capacidade emergencial (E3) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 
