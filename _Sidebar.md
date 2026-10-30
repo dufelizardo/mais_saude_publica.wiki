@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0160-Emergencias-Evento-De-Massa-E-Estruturas-Temporarias]]
 - [[ADR-0159-Emergencias-Desmobilizacao-E-Relatorio]]
 - [[ADR-0158-Emergencias-Coordenacao]]
 - [[ADR-0157-Emergencias-Contingencia]]
@@ -20,7 +21,6 @@
 - [[ADR-0153-Saude-Mental-Caps-E-Raps]]
 - [[ADR-0152-Programas-Linhas-De-Cuidado]]
 - [[ADR-0150-Imunizacao-Esavi]]
-- [[ADR-0149-Imunizacao-Cobertura-E-Campanhas]]
 
 **Modelo de dados**
 - [[DER-Atual]]
