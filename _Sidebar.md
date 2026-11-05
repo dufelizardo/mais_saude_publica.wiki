@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0163-Vigilancia-Zoonoses-Animais]]
 - [[ADR-0162-Vigilancia-Controle-De-Vetores]]
 - [[ADR-0161-Emergencias-Epidemia-E-Exposicao-Ambiental]]
 - [[ADR-0160-Emergencias-Evento-De-Massa-E-Estruturas-Temporarias]]
@@ -20,7 +21,6 @@
 - [[ADR-0156-Emergencias-Nucleo]]
 - [[ADR-0155-Saude-Mental-Intersetorialidade-E-Indicadores]]
 - [[ADR-0154-Intersetorialidade]]
-- [[ADR-0153-Saude-Mental-Caps-E-Raps]]
 
 **Modelo de dados**
 - [[DER-Atual]]

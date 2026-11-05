@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-10-27 (release vv1.8.0, 161 ADRs).
+**Atualizado em:** 2026-10-27 (release vv1.8.0, 162 ADRs).
 
 ## Índice
 
@@ -125,7 +125,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0107](ADR-0107-Escalas-Intervalo-E-Modelos-De-Jornada) | Escalas: intervalo no turno e modelos de jornada | Aceita e implementada |
 | [0108](ADR-0108-Territorio-E-Adscricao) | Território e Adscrição: domínio próprio | Aceita e implementada (F1 a F4 nas ADRs 0125 a 0129) |
 | [0109](ADR-0109-Programas-Acoes-E-Linhas-De-Cuidado) | Programas, Ações e Linhas de Cuidado: domínio próprio | Aceita (desenho; P1 a P6 nas ADRs 0118, 0119, 0133, 0132, 0152 e 0141; domínio completo) |
-| [0110](ADR-0110-Vigilancia-Em-Saude) | Vigilância em Saúde: domínio próprio (e Imunização reservada como #24) | Aceita (desenho; V1 na ADR-0124, V2 nas ADRs 0130 e 0131, V4a na 0162; V3, V4b e V5 a fazer) |
+| [0110](ADR-0110-Vigilancia-Em-Saude) | Vigilância em Saúde: domínio próprio (e Imunização reservada como #24) | Aceita (desenho; V1 na ADR-0124, V2 nas ADRs 0130 e 0131, V4a na 0162 e V4b na 0163; V3, V4c e V5 a fazer) |
 | [0111](ADR-0111-Saude-Bucal) | Saúde Bucal: domínio assistencial especializado | Aceita e implementada (SB1 a SB5 nas ADRs 0134 a 0140) |
 | [0112](ADR-0112-Saude-Mental) | Saúde Mental: domínio de atenção psicossocial | Aceita (desenho; SM1 a SM4 nas ADRs 0120 a 0123, SM5 na 0153 e SM6 na 0155; domínio completo) |
 | [0113](ADR-0113-Emergencias-E-Desastres) | Gestão de Emergências e Desastres: coordenação extraordinária | Aceita (desenho; E1 a E3 nas ADRs 0156 a 0158, E5 na 0159 e E6 nas 0160 e 0161; E4 a fazer) |
@@ -177,6 +177,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0160](ADR-0160-Emergencias-Evento-De-Massa-E-Estruturas-Temporarias) | Emergências e Desastres: evento de massa e estruturas temporárias (E6a) | Aceita e implementada |
 | [0161](ADR-0161-Emergencias-Epidemia-E-Exposicao-Ambiental) | Emergências e Desastres: painel da epidemia e exposição ambiental (E6b) | Aceita e implementada |
 | [0162](ADR-0162-Vigilancia-Controle-De-Vetores) | Vigilância em Saúde: controle de vetores (V4a) | Aceita e implementada |
+| [0163](ADR-0163-Vigilancia-Zoonoses-Animais) | Vigilância em Saúde: animais das zoonoses (V4b) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 
