@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-06 (release vv1.9.0, 164 ADRs).
+**Atualizado em:** 2026-11-06 (release vv1.9.0, 165 ADRs).
 
 ## Índice
 
@@ -180,6 +180,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0163](ADR-0163-Vigilancia-Zoonoses-Animais) | Vigilância em Saúde: animais das zoonoses (V4b) | Aceita e implementada |
 | [0164](ADR-0164-Vigilancia-Ambiental-Agua-E-Risco) | Vigilância em Saúde: vigilância ambiental, água e risco (V4c) | Aceita e implementada |
 | [0165](ADR-0165-Modelo-Operacional-Servicos-Da-Unidade) | Modelo Operacional: serviços da unidade (MO2) | Aceita e implementada |
+| [0166](ADR-0166-Modelo-Operacional-Ponto-Operacional) | Modelo Operacional: ponto operacional (MO3) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 

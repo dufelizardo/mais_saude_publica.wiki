@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0166-Modelo-Operacional-Ponto-Operacional]]
 - [[ADR-0165-Modelo-Operacional-Servicos-Da-Unidade]]
 - [[ADR-0164-Vigilancia-Ambiental-Agua-E-Risco]]
 - [[ADR-0163-Vigilancia-Zoonoses-Animais]]
@@ -20,7 +21,6 @@
 - [[ADR-0159-Emergencias-Desmobilizacao-E-Relatorio]]
 - [[ADR-0158-Emergencias-Coordenacao]]
 - [[ADR-0157-Emergencias-Contingencia]]
-- [[ADR-0156-Emergencias-Nucleo]]
 
 **Modelo de dados**
 - [[DER-Atual]]
