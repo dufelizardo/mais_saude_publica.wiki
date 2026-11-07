@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-07 (release vv1.10.2, 170 ADRs).
+**Atualizado em:** 2026-11-07 (release vv1.11.0, 170 ADRs).
 
 ## Índice
 
