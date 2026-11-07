@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-07 (release vv1.10.2, 169 ADRs).
+**Atualizado em:** 2026-11-07 (release vv1.10.2, 170 ADRs).
 
 ## Índice
 
@@ -185,6 +185,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0168](ADR-0168-Comunicacao-Basica) | Comunicação: comunicação básica (C1) | Aceita e implementada |
 | [0169](ADR-0169-Nomes-Amigaveis-Na-Rede-Local) | Nomes amigáveis na rede local (mDNS) | Aceita e implementada |
 | [0170](ADR-0170-Modelo-Operacional-Dominios-Consultam-Capacidades) | Modelo Operacional: domínios consultam capacidades (MO4) | Aceita e implementada |
+| [0171](ADR-0171-Limite-De-Leitos-Por-Capacidade) | Limite de leitos por capacidade | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 
