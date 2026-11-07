@@ -129,8 +129,8 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0111](ADR-0111-Saude-Bucal) | Saúde Bucal: domínio assistencial especializado | Aceita e implementada (SB1 a SB5 nas ADRs 0134 a 0140) |
 | [0112](ADR-0112-Saude-Mental) | Saúde Mental: domínio de atenção psicossocial | Aceita (desenho; SM1 a SM4 nas ADRs 0120 a 0123, SM5 na 0153 e SM6 na 0155; domínio completo) |
 | [0113](ADR-0113-Emergencias-E-Desastres) | Gestão de Emergências e Desastres: coordenação extraordinária | Aceita (desenho; E1 a E3 nas ADRs 0156 a 0158, E5 na 0159 e E6 nas 0160 e 0161; E4 a fazer) |
-| [0114](ADR-0114-Comunicacao-E-Educacao-Em-Saude) | Comunicação e Educação em Saúde: domínio futuro | Aceita (desenho; implementação nas fatias C1 a C6) |
-| [0115](ADR-0115-Modelo-Operacional-Dos-Equipamentos) | Modelo Operacional dos Equipamentos e reconciliação do mapa (#29 a #31) | Aceita (desenho; MO1 na ADR-0117, MO2 a MO4 a fazer) |
+| [0114](ADR-0114-Comunicacao-E-Educacao-Em-Saude) | Comunicação e Educação em Saúde: domínio próprio | Aceita (desenho; C1 na ADR-0168; C2 a C6 a fazer) |
+| [0115](ADR-0115-Modelo-Operacional-Dos-Equipamentos) | Modelo Operacional dos Equipamentos e reconciliação do mapa (#29 a #31) | Aceita (desenho; MO1 a MO3 nas ADRs 0117, 0165 e 0166; MO4 a fazer) |
 | [0116](ADR-0116-Marco-Mapa-De-Dominios-Fechado) | Marco: mapa de domínios fechado e regra para novos domínios | Aceita |
 | [0117](ADR-0117-Modelo-Operacional-Perfis-E-Capacidades) | Modelo operacional: perfis e capacidades da unidade (MO1) | Aceita e implementada |
 | [0118](ADR-0118-Programas-Catalogo) | Programas de saúde: catálogo (P1) | Aceita e implementada |
@@ -157,7 +157,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0139](ADR-0139-Saude-Bucal-Tratamento-Protetico) | Saúde Bucal: tratamento protético (SB4b) | Aceita e implementada |
 | [0140](ADR-0140-Saude-Bucal-Coletiva) | Saúde Bucal: saúde bucal coletiva (SB5) | Aceita e implementada |
 | [0141](ADR-0141-Programas-Metas-E-Indicadores) | Programas: metas e indicadores programáticos (P6) | Aceita e implementada |
-| [0142](ADR-0142-Indicadores-Bi-E-Gestao) | Indicadores, BI e Gestão: camada de leitura (domínio 19) | Aceita (desenho; BI1 a BI3 nas ADRs 0143, 0144 e 0146; BI4 e BI5 a fazer) |
+| [0142](ADR-0142-Indicadores-Bi-E-Gestao) | Indicadores, BI e Gestão: camada de leitura (domínio 19) | Aceita (desenho; BI1 a BI4 nas ADRs 0143, 0144, 0146 e 0167; BI5 a fazer) |
 | [0143](ADR-0143-Bi-Producao-Assistencial) | Indicadores e BI: produção assistencial por unidade (BI1) | Aceita e implementada |
 | [0144](ADR-0144-Bi-Situacao-Operacional) | Indicadores e BI: situação operacional (BI2) | Aceita e implementada |
 | [0145](ADR-0145-Saude-Da-Aplicacao-Para-O-Kubernetes) | Saúde da aplicação para as verificações do Kubernetes | Aceita e implementada |
