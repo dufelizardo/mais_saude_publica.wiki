@@ -8,7 +8,8 @@ Aceita. **Aceita e completa a [ADR-0053](ADR-0053-Criterio-De-Governanca-Para-Eq
 cada fatia tem ADR própria. A MO1 (perfis e capacidades) foi implementada na
 [ADR-0117](ADR-0117-Modelo-Operacional-Perfis-E-Capacidades), a MO2 (serviços) na
 [ADR-0165](ADR-0165-Modelo-Operacional-Servicos-Da-Unidade) e a MO3 (ponto operacional) na
-[ADR-0166](ADR-0166-Modelo-Operacional-Ponto-Operacional); falta a MO4. O detalhe, com a matriz dos equipamentos,
+[ADR-0166](ADR-0166-Modelo-Operacional-Ponto-Operacional) e a MO4 (domínios consultam capacidades) na
+[ADR-0170](ADR-0170-Modelo-Operacional-Dominios-Consultam-Capacidades), que registra onde a consulta não se aplica. O detalhe, com a matriz dos equipamentos,
 está em [`equipamentos/MODELO-OPERACIONAL.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/equipamentos/MODELO-OPERACIONAL.md).
 
 ## Contexto
