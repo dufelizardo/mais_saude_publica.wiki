@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0177-Estoque-E-Almoxarifado]]
 - [[ADR-0176-Regulacao-De-Urgencia]]
 - [[ADR-0175-Coordenacoes-E-Gerencia]]
 - [[ADR-0174-Campanhas-De-Comunicacao]]
@@ -20,7 +21,6 @@
 - [[ADR-0170-Modelo-Operacional-Dominios-Consultam-Capacidades]]
 - [[ADR-0169-Nomes-Amigaveis-Na-Rede-Local]]
 - [[ADR-0168-Comunicacao-Basica]]
-- [[ADR-0167-Bi-Relatorios]]
 
 **Modelo de dados**
 - [[DER-Atual]]
