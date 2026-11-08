@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0175-Coordenacoes-E-Gerencia]]
 - [[ADR-0174-Campanhas-De-Comunicacao]]
 - [[ADR-0173-Educacao-Permanente]]
 - [[ADR-0172-Documentos-Anexos]]
@@ -20,7 +21,6 @@
 - [[ADR-0168-Comunicacao-Basica]]
 - [[ADR-0167-Bi-Relatorios]]
 - [[ADR-0166-Modelo-Operacional-Ponto-Operacional]]
-- [[ADR-0165-Modelo-Operacional-Servicos-Da-Unidade]]
 
 **Modelo de dados**
 - [[DER-Atual]]
