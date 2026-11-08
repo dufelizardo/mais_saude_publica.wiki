@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-07 (release vv1.11.0, 171 ADRs).
+**Atualizado em:** 2026-11-08 (release vv1.11.0, 172 ADRs).
 
 ## Índice
 
@@ -129,7 +129,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0111](ADR-0111-Saude-Bucal) | Saúde Bucal: domínio assistencial especializado | Aceita e implementada (SB1 a SB5 nas ADRs 0134 a 0140) |
 | [0112](ADR-0112-Saude-Mental) | Saúde Mental: domínio de atenção psicossocial | Aceita (desenho; SM1 a SM4 nas ADRs 0120 a 0123, SM5 na 0153 e SM6 na 0155; domínio completo) |
 | [0113](ADR-0113-Emergencias-E-Desastres) | Gestão de Emergências e Desastres: coordenação extraordinária | Aceita (desenho; E1 a E3 nas ADRs 0156 a 0158, E5 na 0159 e E6 nas 0160 e 0161; E4 a fazer) |
-| [0114](ADR-0114-Comunicacao-E-Educacao-Em-Saude) | Comunicação e Educação em Saúde: domínio próprio | Aceita (desenho; C1 na ADR-0168; C2 a C6 a fazer) |
+| [0114](ADR-0114-Comunicacao-E-Educacao-Em-Saude) | Comunicação e Educação em Saúde: domínio próprio | Aceita (desenho; C1 e C4 nas ADRs 0168 e 0173; C2, C3, C5 e C6 a fazer) |
 | [0115](ADR-0115-Modelo-Operacional-Dos-Equipamentos) | Modelo Operacional dos Equipamentos e reconciliação do mapa (#29 a #31) | Aceita (desenho; MO1 a MO4 nas ADRs 0117, 0165, 0166 e 0170; camada completa) |
 | [0116](ADR-0116-Marco-Mapa-De-Dominios-Fechado) | Marco: mapa de domínios fechado e regra para novos domínios | Aceita |
 | [0117](ADR-0117-Modelo-Operacional-Perfis-E-Capacidades) | Modelo operacional: perfis e capacidades da unidade (MO1) | Aceita e implementada |
@@ -187,6 +187,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0170](ADR-0170-Modelo-Operacional-Dominios-Consultam-Capacidades) | Modelo Operacional: domínios consultam capacidades (MO4) | Aceita e implementada |
 | [0171](ADR-0171-Limite-De-Leitos-Por-Capacidade) | Limite de leitos por capacidade | Aceita e implementada |
 | [0172](ADR-0172-Documentos-Anexos) | Documentos: anexos do paciente (D1) | Aceita e implementada |
+| [0173](ADR-0173-Educacao-Permanente) | Comunicação e Educação em Saúde: educação permanente (C4) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 

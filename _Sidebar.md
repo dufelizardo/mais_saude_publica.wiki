@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0173-Educacao-Permanente]]
 - [[ADR-0172-Documentos-Anexos]]
 - [[ADR-0171-Limite-De-Leitos-Por-Capacidade]]
 - [[ADR-0170-Modelo-Operacional-Dominios-Consultam-Capacidades]]
@@ -20,7 +21,6 @@
 - [[ADR-0166-Modelo-Operacional-Ponto-Operacional]]
 - [[ADR-0165-Modelo-Operacional-Servicos-Da-Unidade]]
 - [[ADR-0164-Vigilancia-Ambiental-Agua-E-Risco]]
-- [[ADR-0163-Vigilancia-Zoonoses-Animais]]
 
 **Modelo de dados**
 - [[DER-Atual]]
