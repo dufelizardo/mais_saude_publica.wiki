@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0180-Laboratorio-Faixas-De-Referencia]]
 - [[ADR-0179-Gestao-Da-Rede-De-Atencao]]
 - [[ADR-0178-Transporte-Sanitario]]
 - [[ADR-0177-Estoque-E-Almoxarifado]]
@@ -20,7 +21,6 @@
 - [[ADR-0173-Educacao-Permanente]]
 - [[ADR-0172-Documentos-Anexos]]
 - [[ADR-0171-Limite-De-Leitos-Por-Capacidade]]
-- [[ADR-0170-Modelo-Operacional-Dominios-Consultam-Capacidades]]
 
 **Modelo de dados**
 - [[DER-Atual]]
