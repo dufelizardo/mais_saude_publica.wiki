@@ -10,13 +10,10 @@ divergir, o repositório é sempre a fonte da verdade.
 
 ## Por onde começar
 
-- **[[Onboarding-e-Desenvolvimento]]** — como rodar o projeto localmente, rodar os testes, e como
-  funciona o fluxo de branches/PR/CI.
-- **[[Documentacao-da-API]]** — domínio, endpoints e exemplos de request/response.
-- **[[Decisões de arquitetura (ADRs)|ADR-Index]]** — o "porquê" por trás das escolhas técnicas já
-  tomadas e das propostas em avaliação.
-- **[[DER-Atual]]** — schema do banco de dados realmente implementado hoje.
-- **[[DER-Atual]]** — modelo de dados clínico proposto (roadmap, não implementado).
+- **[[Onboarding-e-Desenvolvimento]]** — como rodar o projeto, os testes e como uma entrega chega à produção.
+- **[[Documentacao-da-API]]** — convenções da API e onde está a referência (o Swagger da aplicação).
+- **[[Decisões de arquitetura (ADRs)|ADR-Index]]** — o "porquê" de cada escolha, domínio por domínio.
+- **[[DER-Atual]]** — o inventário do esquema do banco, migração por migração.
 
 ## Visão rápida do domínio
 
