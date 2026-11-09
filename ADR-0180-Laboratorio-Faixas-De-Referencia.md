@@ -9,7 +9,7 @@ Aceita. Fatia **L1** do plano para fechar o domínio 10 (Laboratório e Diagnós
 - **L1 (esta):** faixas de referência por sexo e idade, valores críticos e a evolução do exame;
 - **L2:** aviso ao solicitante quando o resultado é liberado (com urgência no crítico) e envio ao paciente, na
   [ADR-0181](ADR-0181-Laboratorio-Ciencia-Critico-Entrega);
-- **L3:** exames de imagem, com o laudo do radiologista;
+- **L3:** exames de imagem, com o laudo do radiologista, na [ADR-0182](ADR-0182-Exames-De-Imagem);
 - **L4:** laudo em PDF com assinatura eletrônica interna e os insumos de coleta baixados do Estoque.
 
 As integrações (equipamentos LIS/HL7/ASTM, PACS, LACEN, SIGTAP/BPA e o certificado ICP-Brasil) **não impedem nenhuma fatia**: cada uma
