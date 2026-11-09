@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-08 (release vv1.11.0, 177 ADRs).
+**Atualizado em:** 2026-11-07 (release v1.11.0, 178 ADRs).
 
 ## Índice
 
@@ -193,6 +193,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0176](ADR-0176-Regulacao-De-Urgencia) | Regulação de urgência: central do 192, regulação médica, vaga zero e o SAMU pela crise | Aceita e implementada |
 | [0177](ADR-0177-Estoque-E-Almoxarifado) | Estoque e Almoxarifado: desenho do domínio 13 e a ES1 (catálogo, lotes, livro, mínimo e alertas) | Aceita (ES1 implementada; ES2 e ES3 com aprovação) |
 | [0178](ADR-0178-Transporte-Sanitario) | Transporte Sanitário: desenho do domínio 16 e a T1 (frota, plantão das viaturas e a viatura no SAMU) | Aceita (T1 implementada; T2 e T3 com aprovação) |
+| [0179](ADR-0179-Gestao-Da-Rede-De-Atencao) | Gestão da Rede de Atenção: desenho do domínio 30 e a GR1 (oferta assistencial e cotas da PPI consumidas pela Regulação) | Aceita (GR1 implementada; GR2 e GR3 com aprovação) |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 

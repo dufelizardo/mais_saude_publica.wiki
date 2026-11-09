@@ -16,7 +16,7 @@ divergir, o repositório é sempre a fonte da verdade.
 - **[[Decisões de arquitetura (ADRs)|ADR-Index]]** — o "porquê" por trás das escolhas técnicas já
   tomadas e das propostas em avaliação.
 - **[[DER-Atual]]** — schema do banco de dados realmente implementado hoje.
-- **[[DER-Futuro-Proposto]]** — modelo de dados clínico proposto (roadmap, não implementado).
+- **[[DER-Atual]]** — modelo de dados clínico proposto (roadmap, não implementado).
 
 ## Visão rápida do domínio
 
@@ -26,14 +26,12 @@ A plataforma é organizada em domínios com fronteiras explícitas, cada um dono
 Federal → Estadual → Municipal → Regional → Unidade de Saúde
 ```
 
-Sobre ela vêm o RH, o Setor Administrativo, o Modelo Operacional dos equipamentos (perfis e capacidades), o Paciente, o Atendimento e o Prontuário, a Agenda, a Farmácia, o Laboratório, a Regulação, a Internação e os domínios de cuidado: Programas de Saúde, Saúde Mental, Vigilância, Território e Saúde Bucal. O que cada um faz e o que falta está no [status dos domínios](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/STATUS-DOS-DOMINIOS.md).
+Sobre ela vêm a estrutura da rede (Modelo Operacional dos equipamentos, Território e a Gestão da Rede com a PPI), as pessoas (RH, Equipes, Escalas e o Setor Administrativo), a assistência (Paciente, Atendimento, Prontuário, Agenda, Enfermagem, Farmácia, Laboratório, Regulação do acesso e de urgência, Leitos e Documentos), os cuidados (Programas, Saúde Mental, Saúde Bucal, Imunização e Vigilância), a gestão da operação (Estoque, Transporte, Emergências e Desastres, Comunicação e Educação, Indicadores e BI) e a governança (login, perfis com escopo por unidade e auditoria). O que cada um faz e o que falta está no [status dos domínios](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/STATUS-DOS-DOMINIOS.md).
 
 ## Status do projeto
 
-- **Release em produção:** [vv1.11.0](https://github.com/dufelizardo/mais_saude_publica/releases/tag/vv1.11.0) (2026-11-08), a mesma nos quatro ambientes (`dev`, `qaa`, `homologacao` e `prod`), no home-lab K3s com ArgoCD.
+- **Release em produção:** [v1.11.0](https://github.com/dufelizardo/mais_saude_publica/releases/tag/v1.11.0) (2026-11-07), a mesma nos quatro ambientes (`dev`, `qaa`, `homologacao` e `prod`), no home-lab K3s com ArgoCD. O que entrou em cada versão está nas [notas de release](https://github.com/dufelizardo/mais_saude_publica/releases).
 - **O que cada domínio já tem e o que falta:** [`docs/STATUS-DOS-DOMINIOS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/STATUS-DOS-DOMINIOS.md), o registro vivo, atualizado a cada entrega.
 - **O mapa de domínios** (31 itens mais Documentos) está em [`docs/MAPA-DE-DOMINIOS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/MAPA-DE-DOMINIOS.md); o mapa está fechado em cobertura funcional ([ADR-0116](ADR-0116-Marco-Mapa-De-Dominios-Fechado)).
 - **Pendências e estado dos ambientes:** [`docs/PENDENCIAS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md).
-- **Decisões:** 177 ADRs no [[índice|ADR-Index]].
-
-Na release vv1.11.0 entraram o Modelo Operacional (MO1), Programas de Saúde (P1 a P4), Saúde Mental (SM1 a SM4), Vigilância em Saúde (V1 e V2), Território e Adscrição (F1 a F4) e Saúde Bucal (SB1 a SB4), com as migrações V11 a V32.
+- **Decisões:** 178 ADRs no [[índice|ADR-Index]].
