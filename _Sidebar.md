@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0186-Laudo-Aih]]
 - [[ADR-0185-Internacao-Eletiva-E-Censo]]
 - [[ADR-0184-Regulacao-De-Leitos]]
 - [[ADR-0183-Laudo-Pdf-Assinado-E-Insumos]]
@@ -20,7 +21,6 @@
 - [[ADR-0179-Gestao-Da-Rede-De-Atencao]]
 - [[ADR-0178-Transporte-Sanitario]]
 - [[ADR-0177-Estoque-E-Almoxarifado]]
-- [[ADR-0176-Regulacao-De-Urgencia]]
 
 **Modelo de dados**
 - [[DER-Atual]]

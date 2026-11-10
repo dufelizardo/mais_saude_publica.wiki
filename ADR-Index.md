@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-08 (release v1.12.0, 184 ADRs).
+**Atualizado em:** 2026-11-08 (release v1.12.0, 185 ADRs).
 
 ## Índice
 
@@ -200,6 +200,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0183](ADR-0183-Laudo-Pdf-Assinado-E-Insumos) | Laboratório e Diagnóstico: laudo em PDF com assinatura eletrônica interna, verificação pública e insumos do Estoque (L4) | Aceita e implementada |
 | [0184](ADR-0184-Regulacao-De-Leitos) | Regulação e Leitos: central de regulação de leitos entre unidades, reserva com prazo, vaga zero e faixa etária do leito (RL1) | Aceita e implementada |
 | [0185](ADR-0185-Internacao-Eletiva-E-Censo) | Regulação e Leitos: internação eletiva com reserva de leito na janela de dois dias e censo diário fechado com versões (RL2) | Aceita e implementada |
+| [0186](ADR-0186-Laudo-Aih) | Regulação e Leitos: laudo para solicitação de AIH, autorização interna por outro médico e número da faixa do gestor com dígito verificador (RL3) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 
