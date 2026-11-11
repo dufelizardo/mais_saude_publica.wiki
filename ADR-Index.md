@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-08 (release v1.12.0, 187 ADRs).
+**Atualizado em:** 2026-11-08 (release v1.12.0, 188 ADRs).
 
 ## Índice
 
@@ -191,7 +191,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0174](ADR-0174-Campanhas-De-Comunicacao) | Comunicação e Educação em Saúde: campanhas de comunicação (C2) | Aceita e implementada |
 | [0175](ADR-0175-Coordenacoes-E-Gerencia) | Indicadores e BI: coordenações e gerência (BI5) | Aceita e implementada |
 | [0176](ADR-0176-Regulacao-De-Urgencia) | Regulação de urgência: central do 192, regulação médica, vaga zero e o SAMU pela crise | Aceita e implementada |
-| [0177](ADR-0177-Estoque-E-Almoxarifado) | Estoque e Almoxarifado: desenho do domínio 13 e a ES1 (catálogo, lotes, livro, mínimo e alertas) | Aceita (ES1 implementada; ES2 e ES3 com aprovação) |
+| [0177](ADR-0177-Estoque-E-Almoxarifado) | Estoque e Almoxarifado: desenho do domínio 13 e a ES1 (catálogo, lotes, livro, mínimo e alertas) | Aceita (ES1 implementada; ES2 na ADR-0189; ES3 com aprovação) |
 | [0178](ADR-0178-Transporte-Sanitario) | Transporte Sanitário: desenho do domínio 16 e a T1 (frota, plantão das viaturas e a viatura no SAMU) | Aceita (T1 implementada; T2 e T3 com aprovação) |
 | [0179](ADR-0179-Gestao-Da-Rede-De-Atencao) | Gestão da Rede de Atenção: desenho do domínio 30 e a GR1 (oferta assistencial e cotas da PPI consumidas pela Regulação) | Aceita (GR1 implementada; GR2 e GR3 com aprovação) |
 | [0180](ADR-0180-Laboratorio-Faixas-De-Referencia) | Laboratório: faixas de referência por sexo e idade, valores críticos e evolução do exame (L1) | Aceita (L1 implementada; L2 na 0181, L3 na 0182, L4 na 0183) |
@@ -203,6 +203,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0186](ADR-0186-Laudo-Aih) | Regulação e Leitos: laudo para solicitação de AIH, autorização interna por outro médico e número da faixa do gestor com dígito verificador (RL3) | Aceita e implementada |
 | [0187](ADR-0187-Prescricao-Hospitalar) | Regulação e Leitos: prescrição hospitalar de 24 horas com medicamentos, dieta e cuidados, aprazamento, checagem pela enfermagem e pela nutrição com baixa opcional do lote, posto de enfermagem (RL4) | Aceita e implementada |
 | [0188](ADR-0188-Ficha-Aph) | Regulação e Leitos: ficha clínica do atendimento pré-hospitalar na ocorrência com recurso, avaliação XABCDE, sinais vitais em série, procedimentos, medicamentos, desfecho, finalização e adendo (RL5) | Aceita e implementada |
+| [0189](ADR-0189-Estoque-Central-Requisicao-Inventario) | Estoque: central de abastecimento pela capacidade do modelo operacional, requisição das unidades, transferência em duas etapas com divergência e inventário com fechamento e bloqueio (ES2) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 
