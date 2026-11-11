@@ -11,6 +11,8 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0192-Transporte-Nas-Emergencias]]
+- [[ADR-0191-Estoque-Nas-Emergencias]]
 - [[ADR-0190-Transporte-Eletivo-E-Tfd]]
 - [[ADR-0189-Estoque-Central-Requisicao-Inventario]]
 - [[ADR-0188-Ficha-Aph]]
@@ -19,8 +21,6 @@
 - [[ADR-0185-Internacao-Eletiva-E-Censo]]
 - [[ADR-0184-Regulacao-De-Leitos]]
 - [[ADR-0183-Laudo-Pdf-Assinado-E-Insumos]]
-- [[ADR-0182-Exames-De-Imagem]]
-- [[ADR-0181-Laboratorio-Ciencia-Critico-Entrega]]
 
 **Modelo de dados**
 - [[DER-Atual]]
