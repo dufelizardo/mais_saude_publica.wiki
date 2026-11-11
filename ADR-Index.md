@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-08 (release v1.12.0, 191 ADRs).
+**Atualizado em:** 2026-11-08 (release v1.12.0, 192 ADRs).
 
 ## Índice
 
@@ -207,6 +207,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0190](ADR-0190-Transporte-Eletivo-E-Tfd) | Transporte: solicitação de transporte eletivo (consulta, exame, sessões com recorrência, alta), TFD com laudo e Comissão de TFD, viagens com lugares, janela, embarques e quilometragem (T2) | Aceita e implementada |
 | [0191](ADR-0191-Estoque-Nas-Emergencias) | Estoque nas emergências: o insumo mobilizado atendido pela requisição urgente à central ou pela transferência ligada, a reserva que as saídas comuns não tocam e o consumo extraordinário (ES3) | Aceita e implementada |
 | [0192](ADR-0192-Transporte-Nas-Emergencias) | Transporte nas emergências: o pedido de veículo cedido pela frota, em serviço até a devolução com a quilometragem, a viagem eletiva barrada e a frota no detalhe da emergência (T3) | Aceita e implementada |
+| [0193](ADR-0193-Emergencias-Vulneraveis-E-Deslocados) | Emergências: vulneráveis da área afetada calculados do Território, dos Programas e do Transporte, pacientes deslocados com destino, realocação, retorno, abrigos e encaminhamento intersetorial (E4a) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 
