@@ -11,6 +11,8 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0203-Seguranca-Do-Paciente]]
+- [[ADR-0202-Qualidade-Do-Servico]]
 - [[ADR-0201-Violencia-Comunicacao-Intersetorial]]
 - [[ADR-0200-Processo-Sanitario-E-Medidas]]
 - [[ADR-0199-Vigilancia-Sanitaria-Fundacao]]
@@ -19,8 +21,6 @@
 - [[ADR-0196-Avaliacao-Da-Comunicacao]]
 - [[ADR-0195-Educacao-Em-Saude]]
 - [[ADR-0194-Emergencias-Redistribuicao-E-Regulacao]]
-- [[ADR-0193-Emergencias-Vulneraveis-E-Deslocados]]
-- [[ADR-0192-Transporte-Nas-Emergencias]]
 
 **Modelo de dados**
 - [[DER-Atual]]
