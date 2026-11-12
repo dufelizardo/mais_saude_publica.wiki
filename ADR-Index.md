@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-08 (release v1.12.0, 196 ADRs).
+**Atualizado em:** 2026-11-08 (release v1.12.0, 197 ADRs).
 
 ## Índice
 
@@ -212,6 +212,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0195](ADR-0195-Educacao-Em-Saude) | Comunicação: educação em saúde na ação coletiva de Programas, com tema, conteúdos revisados, materiais distribuídos, microáreas alvo, campanha e avaliação da equipe (C3) | Aceita e implementada |
 | [0196](ADR-0196-Avaliacao-Da-Comunicacao) | Comunicação: avaliação da campanha, com metas, alcance por canal, ações educativas, cobertura por território, efetividade, julgamento com os números congelados e dois relatórios no #19 (C6) | Aceita e implementada |
 | [0197](ADR-0197-Redes-Tematicas-E-Referencia) | Gestão da Rede: redes temáticas (Urgência, Cegonha/Alyne, Pessoa com Deficiência, Doenças Crônicas) ligadas ao modelo operacional, com painel de lacunas, e referência estrutural com vigência, sugerida na autorização da Regulação (GR2) | Aceita e implementada |
+| [0198](ADR-0198-Cobertura-Da-Rede) | Gestão da Rede: cobertura da rede e indicadores de pactuação por procedimento e por origem (população adscrita, cota por mil, fila, alertas e lacunas), com o relatório no #19 (GR3) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 
