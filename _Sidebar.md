@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0197-Redes-Tematicas-E-Referencia]]
 - [[ADR-0196-Avaliacao-Da-Comunicacao]]
 - [[ADR-0195-Educacao-Em-Saude]]
 - [[ADR-0194-Emergencias-Redistribuicao-E-Regulacao]]
@@ -20,7 +21,6 @@
 - [[ADR-0190-Transporte-Eletivo-E-Tfd]]
 - [[ADR-0189-Estoque-Central-Requisicao-Inventario]]
 - [[ADR-0188-Ficha-Aph]]
-- [[ADR-0187-Prescricao-Hospitalar]]
 
 **Modelo de dados**
 - [[DER-Atual]]
