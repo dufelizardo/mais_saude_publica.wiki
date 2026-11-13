@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0205-Indicadores-De-Qualidade-E-Auditoria-De-Protocolos]]
 - [[ADR-0204-Nao-Conformidades-E-Planos-De-Acao]]
 - [[ADR-0203-Seguranca-Do-Paciente]]
 - [[ADR-0202-Qualidade-Do-Servico]]
@@ -20,7 +21,6 @@
 - [[ADR-0198-Cobertura-Da-Rede]]
 - [[ADR-0197-Redes-Tematicas-E-Referencia]]
 - [[ADR-0196-Avaliacao-Da-Comunicacao]]
-- [[ADR-0195-Educacao-Em-Saude]]
 
 **Modelo de dados**
 - [[DER-Atual]]

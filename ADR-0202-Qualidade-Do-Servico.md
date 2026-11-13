@@ -5,8 +5,9 @@
 ## Status
 
 Aceita. **Desenho** da parte Qualidade do item 18 do mapa (Qualidade / Segurança / Auditoria). A Auditoria já está implementada
-(ADRs 0070, 0071, 0082, 0096 e 0097). Cada fatia tem ADR própria. Implementadas: Q1 (segurança do paciente,
-[ADR-0203](ADR-0203-Seguranca-Do-Paciente)) e Q2 (não conformidades e planos de ação, [ADR-0204](ADR-0204-Nao-Conformidades-E-Planos-De-Acao)). Detalhe em [`qualidade/MODELO-QUALIDADE.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/qualidade/MODELO-QUALIDADE.md).
+(ADRs 0070, 0071, 0082, 0096 e 0097). Cada fatia tem ADR própria. Implementadas todas: Q1 (segurança do paciente,
+[ADR-0203](ADR-0203-Seguranca-Do-Paciente)), Q2 (não conformidades e planos de ação, [ADR-0204](ADR-0204-Nao-Conformidades-E-Planos-De-Acao)) e Q3
+(indicadores com metas e auditoria de protocolos, [ADR-0205](ADR-0205-Indicadores-De-Qualidade-E-Auditoria-De-Protocolos)). Detalhe em [`qualidade/MODELO-QUALIDADE.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/qualidade/MODELO-QUALIDADE.md).
 
 ## Contexto
 
