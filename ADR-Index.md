@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-08 (release v1.12.0, 204 ADRs).
+**Atualizado em:** 2026-11-08 (release v1.12.0, 205 ADRs).
 
 ## Índice
 
@@ -220,6 +220,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0203](ADR-0203-Seguranca-Do-Paciente) | Qualidade: segurança do paciente (RDC 36/2013): notificação de incidente anônima ou identificada, classificação ICPS, análise do Núcleo de Segurança do Paciente com causa raiz e o prazo do Notivisa (Q1) | Aceita e implementada |
 | [0204](ADR-0204-Nao-Conformidades-E-Planos-De-Acao) | Qualidade: não conformidades com a origem (incidente, VISA na unidade da rede, auditoria, reclamação), análise 6M, plano 5W2H por ciclo, verificação de eficácia (PDCA), minhas ações, sugestões e painel (Q2) | Aceita e implementada |
 | [0205](ADR-0205-Indicadores-De-Qualidade-E-Auditoria-De-Protocolos) | Qualidade: indicadores calculados com meta por unidade e série de 12 meses (sem base, nunca zero), checklists versionados e auditoria de adesão, origem indicador na não conformidade e relatório (Q3) | Aceita e implementada |
+| [0206](ADR-0206-Imunizacao-Remanejamento-Lote-Rede-Crie) | Imunização: remanejamento entre salas em duas etapas com a temperatura da caixa, alerta de ESAVI pelo lote da rede, suspensão do lote em todas as salas e revogação da contraindicação pelo CRIE (I6) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 
