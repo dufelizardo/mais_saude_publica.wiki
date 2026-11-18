@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-14 (release v1.13.2, 207 ADRs).
+**Atualizado em:** 2026-11-18 (release v1.14.0, 209 ADRs).
 
 ## Índice
 
@@ -223,6 +223,8 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0206](ADR-0206-Imunizacao-Remanejamento-Lote-Rede-Crie) | Imunização: remanejamento entre salas em duas etapas com a temperatura da caixa, alerta de ESAVI pelo lote da rede, suspensão do lote em todas as salas e revogação da contraindicação pelo CRIE (I6) | Aceita e implementada |
 | [0207](ADR-0207-Vigilancia-Saude-Do-Trabalhador) | Vigilância: o bloco do trabalho na notificação (ocupação, empregador, local e acidente), os agravos do trabalho no catálogo, o acompanhamento sorológico do material biológico e o acidente do servidor no RH ligado à notificação (V5a) | Aceita e implementada |
 | [0208](ADR-0208-Vigilancia-Investigacao-Do-Trabalho) | Vigilância: a investigação do ambiente de trabalho com o nexo, as medidas com prazo e verificação, a comunicação à VISA sem os dados do trabalhador, o encaminhamento intersetorial, o risco ocupacional por empregador e os indicadores do trabalho (V5b) | Aceita e implementada |
+| [0209](ADR-0209-Resiliencia-Do-Deploy) | Resiliência do deploy e alta disponibilidade: orçamento de recursos no CI, memória pelo limite do pod, CDS, produção com 2 réplicas e autoescala, prioridade, travas entre réplicas, Postgres com versão fixa e o vigia que abre issue quando um ambiente cai (R1) | Aceita e implementada |
+| [0210](ADR-0210-Postgres-Se-Reinicia-Quando-Trava) | O Postgres se reinicia sozinho quando trava: `startupProbe` de 15 min e `livenessProbe` de 2 min com `pg_isready` | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 

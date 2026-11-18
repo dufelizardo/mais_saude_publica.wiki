@@ -11,6 +11,8 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0210-Postgres-Se-Reinicia-Quando-Trava]]
+- [[ADR-0209-Resiliencia-Do-Deploy]]
 - [[ADR-0208-Vigilancia-Investigacao-Do-Trabalho]]
 - [[ADR-0207-Vigilancia-Saude-Do-Trabalhador]]
 - [[ADR-0206-Imunizacao-Remanejamento-Lote-Rede-Crie]]
@@ -19,8 +21,6 @@
 - [[ADR-0203-Seguranca-Do-Paciente]]
 - [[ADR-0202-Qualidade-Do-Servico]]
 - [[ADR-0201-Violencia-Comunicacao-Intersetorial]]
-- [[ADR-0200-Processo-Sanitario-E-Medidas]]
-- [[ADR-0199-Vigilancia-Sanitaria-Fundacao]]
 
 **Modelo de dados**
 - [[DER-Atual]]
