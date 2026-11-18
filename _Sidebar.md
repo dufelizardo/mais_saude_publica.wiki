@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0212-Compras-Fornecedores-E-Solicitacoes]]
 - [[ADR-0211-Intersetorialidade-Painel-Da-Rede]]
 - [[ADR-0210-Postgres-Se-Reinicia-Quando-Trava]]
 - [[ADR-0209-Resiliencia-Do-Deploy]]
@@ -20,7 +21,6 @@
 - [[ADR-0205-Indicadores-De-Qualidade-E-Auditoria-De-Protocolos]]
 - [[ADR-0204-Nao-Conformidades-E-Planos-De-Acao]]
 - [[ADR-0203-Seguranca-Do-Paciente]]
-- [[ADR-0202-Qualidade-Do-Servico]]
 
 **Modelo de dados**
 - [[DER-Atual]]
