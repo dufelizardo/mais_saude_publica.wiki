@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-18 (release v1.14.0, 212 ADRs).
+**Atualizado em:** 2026-11-19 (release v1.14.0, 213 ADRs).
 
 ## Índice
 
@@ -228,6 +228,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0211](ADR-0211-Intersetorialidade-Painel-Da-Rede) | Intersetorialidade: painel da rede por instituição (enviados, em aberto, sem retorno, taxa de resolução e tempo médio), lista de cobrança sem paciente e alerta na Sala de Situação (IS2) | Aceita e implementada |
 | [0212](ADR-0212-Compras-Fornecedores-E-Solicitacoes) | Compras, Contratos e Fornecedores: desenho do domínio 14 em três fatias e a CP1 (fornecedor com certidões e sanções do art. 156, solicitação de compra com sugestão pelo estoque, pesquisa de preços com a mediana) | Aceita (CP1 implementada) |
 | [0213](ADR-0213-Compras-Contratacao-Atas-E-Contratos) | Compras: contratação das solicitações cotadas (resultado por item com fornecedor regular, homologação), atas de registro de preços e contratos com gestor e fiscal, saldo, aditivos dentro dos limites da Lei 14.133 e alertas (CP2) | Aceita e implementada |
+| [0214](ADR-0214-Compras-Ordens-Recebimento-E-Painel) | Compras: ordem de fornecimento que reserva o saldo, recebimento provisório e definitivo pelo fiscal (art. 140) com entrada no Estoque e na Farmácia, ocorrências com o fornecedor (atraso automático, sanção), painel, alerta na Sala de Situação e "Meus contratos" (CP3) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 

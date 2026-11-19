@@ -27,8 +27,8 @@ Sobre ela vêm a estrutura da rede (Modelo Operacional dos equipamentos, Territ�
 
 ## Status do projeto
 
-- **Release em produção:** [v1.14.0](https://github.com/dufelizardo/mais_saude_publica/releases/tag/v1.14.0) (2026-11-18), a mesma nos quatro ambientes (`dev`, `qaa`, `homologacao` e `prod`), no home-lab K3s com ArgoCD. O que entrou em cada versão está nas [notas de release](https://github.com/dufelizardo/mais_saude_publica/releases).
+- **Release em produção:** [v1.14.0](https://github.com/dufelizardo/mais_saude_publica/releases/tag/v1.14.0) (2026-11-19), a mesma nos quatro ambientes (`dev`, `qaa`, `homologacao` e `prod`), no home-lab K3s com ArgoCD. O que entrou em cada versão está nas [notas de release](https://github.com/dufelizardo/mais_saude_publica/releases).
 - **O que cada domínio já tem e o que falta:** [`docs/STATUS-DOS-DOMINIOS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/STATUS-DOS-DOMINIOS.md), o registro vivo, atualizado a cada entrega.
 - **O mapa de domínios** (31 itens mais Documentos) está em [`docs/MAPA-DE-DOMINIOS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/MAPA-DE-DOMINIOS.md); o mapa está fechado em cobertura funcional ([ADR-0116](ADR-0116-Marco-Mapa-De-Dominios-Fechado)).
 - **Pendências e estado dos ambientes:** [`docs/PENDENCIAS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md).
-- **Decisões:** 212 ADRs no [[índice|ADR-Index]].
+- **Decisões:** 213 ADRs no [[índice|ADR-Index]].

@@ -5,7 +5,7 @@
 ## Status
 
 Aceita. O desenho do domínio 14 está aceito; a fatia CP1 (fornecedores, solicitação de compra e pesquisa de preços) está implementada.
-A CP2 está na [ADR-0213](ADR-0213-Compras-Contratacao-Atas-E-Contratos); a CP3 ganha a própria ADR.
+A CP2 está na [ADR-0213](ADR-0213-Compras-Contratacao-Atas-E-Contratos) e a CP3 na [ADR-0214](ADR-0214-Compras-Ordens-Recebimento-E-Painel); o domínio está completo.
 
 ## Contexto
 
