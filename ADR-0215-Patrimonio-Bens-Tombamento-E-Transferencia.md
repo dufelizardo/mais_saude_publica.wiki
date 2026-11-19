@@ -5,7 +5,8 @@
 ## Status
 
 Aceita e implementada (PM1). Desenho do domínio 15 e primeira fatia. A PM2 (manutenção) está na
-[ADR-0216](ADR-0216-Patrimonio-Manutencao); a PM3 (inventário, baixa e painel) ganha ADR própria.
+[ADR-0216](ADR-0216-Patrimonio-Manutencao) e a PM3 (inventário, baixa e painel) na
+[ADR-0217](ADR-0217-Patrimonio-Inventario-Baixa-E-Painel); o domínio está completo.
 
 ## Contexto
 

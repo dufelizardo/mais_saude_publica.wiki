@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0217-Patrimonio-Inventario-Baixa-E-Painel]]
 - [[ADR-0216-Patrimonio-Manutencao]]
 - [[ADR-0215-Patrimonio-Bens-Tombamento-E-Transferencia]]
 - [[ADR-0214-Compras-Ordens-Recebimento-E-Painel]]
@@ -20,7 +21,6 @@
 - [[ADR-0210-Postgres-Se-Reinicia-Quando-Trava]]
 - [[ADR-0209-Resiliencia-Do-Deploy]]
 - [[ADR-0208-Vigilancia-Investigacao-Do-Trabalho]]
-- [[ADR-0207-Vigilancia-Saude-Do-Trabalhador]]
 
 **Modelo de dados**
 - [[DER-Atual]]
