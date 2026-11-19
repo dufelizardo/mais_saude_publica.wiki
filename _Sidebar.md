@@ -11,6 +11,7 @@
 - [Pendências](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md)
 
 **ADRs mais recentes**
+- [[ADR-0221-Financeiro-Rateio-Pngc]]
 - [[ADR-0220-Financeiro-Centros-De-Custo-E-Apuracao]]
 - [[ADR-0219-Financeiro-Liquidacao-E-Pagamento]]
 - [[ADR-0218-Financeiro-Dotacao-E-Empenho]]
@@ -20,7 +21,6 @@
 - [[ADR-0214-Compras-Ordens-Recebimento-E-Painel]]
 - [[ADR-0213-Compras-Contratacao-Atas-E-Contratos]]
 - [[ADR-0212-Compras-Fornecedores-E-Solicitacoes]]
-- [[ADR-0211-Intersetorialidade-Painel-Da-Rede]]
 
 **Modelo de dados**
 - [[DER-Atual]]
