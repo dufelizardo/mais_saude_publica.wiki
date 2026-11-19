@@ -10,7 +10,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 - **Trade-offs considerados**: as alternativas avaliadas e por que a escolhida venceu.
 - **Consequências**: o que a decisão traz de bom e o que deixa como dívida ou pendência.
 
-**Atualizado em:** 2026-11-19 (release v1.14.0, 217 ADRs).
+**Atualizado em:** 2026-11-19 (release v1.14.0, 218 ADRs).
 
 ## Índice
 
@@ -233,6 +233,7 @@ Cada ADR segue o formato leve de Michael Nygard:
 | [0216](ADR-0216-Patrimonio-Manutencao) | Patrimônio: plano de manutenção (preventiva, calibração, segurança elétrica) com a ordem gerada na leitura; chamado corretivo por qualquer pessoa logada ("Meus chamados"); ordem de serviço interna ou por contrato de serviço, com o bem e o veículo em manutenção, as peças pelo Estoque, o custo e o tempo parado; papel Manutenção (PM2) | Aceita e implementada |
 | [0217](ADR-0217-Patrimonio-Inventario-Baixa-E-Painel) | Patrimônio: inventário anual com comissão (conferência, achados, fechamento que corrige o setor, abre a transferência e sugere a baixa); baixa com motivo, processo e confirmação da gestão acima de R$ 10 mil; valor contábil estimado; painel e alerta de equipamento parado na Sala de Situação (PM3) | Aceita e implementada |
 | [0218](ADR-0218-Financeiro-Dotacao-E-Empenho) | Financeiro: o domínio 17 acompanha a execução do Fundo Municipal de Saúde ao lado do SIAFIC (Decreto 10.540/2020), em três fatias; F1 com a dotação (suplementação e anulação), o empenho (reforço e anulação) e a ordem de fornecimento que consome o saldo do empenho; papel Financeiro | Aceita e implementada (F1) |
+| [0219](ADR-0219-Financeiro-Liquidacao-E-Pagamento) | Financeiro: a fila a liquidar dos atestos (recebimento definitivo, ordem de serviço por contrato, diária do TFD), a liquidação com as retenções e a avulsa, o pagamento com a ordem cronológica (Lei 14.133/2021, art. 141), as diárias do TFD com o credor pessoa física, os restos a pagar e a execução do exercício (F2) | Aceita e implementada |
 
 As ADRs 0003 a 0008 formam um roadmap de arquitetura futura (não implementado) — ver notas de reconciliação em cada arquivo. A prioridade original (0003, 0006 e 0007 antes de novos domínios de negócio) nunca foi seguida na prática — RH e Administrativo foram construídos inteiros sem ela — e foi formalmente revisitada pela ADR-0039: convenção flat reafirmada (0003 não adotado), segurança conscientemente adiada mesmo para o domínio clínico (0006). 0008 (front-end) é a de menor prioridade e segue parcialmente implementada.
 
