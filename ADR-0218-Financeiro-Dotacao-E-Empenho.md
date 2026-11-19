@@ -5,7 +5,8 @@
 ## Status
 
 Aceita e implementada (F1). Desenho do domínio 17 e primeira fatia. A F2 (liquidação, pagamento e acompanhamento) está na
-[ADR-0219](ADR-0219-Financeiro-Liquidacao-E-Pagamento); a F3 (centros de custo e apuração) ganha ADR própria.
+[ADR-0219](ADR-0219-Financeiro-Liquidacao-E-Pagamento); a F3 (centros de custo e apuração) está na
+[ADR-0220](ADR-0220-Financeiro-Centros-De-Custo-E-Apuracao), que deixa o teto financeiro da PPI para o domínio 20 (tabela SIGTAP).
 
 ## Contexto
 
