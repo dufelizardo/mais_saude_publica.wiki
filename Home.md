@@ -14,6 +14,7 @@ divergir, o repositório é sempre a fonte da verdade.
 - **[[Documentacao-da-API]]** — convenções da API e onde está a referência (o Swagger da aplicação).
 - **[[Decisões de arquitetura (ADRs)|ADR-Index]]** — o "porquê" de cada escolha, domínio por domínio.
 - **[[DER-Atual]]** — o inventário do esquema do banco, migração por migração.
+- **[[Manual do usuário|Manual]]** — como usar as telas, em português e em inglês.
 
 ## Visão rápida do domínio
 
@@ -31,4 +32,4 @@ Sobre ela vêm a estrutura da rede (Modelo Operacional dos equipamentos, Territ�
 - **O que cada domínio já tem e o que falta:** [`docs/STATUS-DOS-DOMINIOS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/STATUS-DOS-DOMINIOS.md), o registro vivo, atualizado a cada entrega.
 - **O mapa de domínios** (31 itens mais Documentos) está em [`docs/MAPA-DE-DOMINIOS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/MAPA-DE-DOMINIOS.md); o mapa está fechado em cobertura funcional ([ADR-0116](ADR-0116-Marco-Mapa-De-Dominios-Fechado)).
 - **Pendências e estado dos ambientes:** [`docs/PENDENCIAS.md`](https://github.com/dufelizardo/mais_saude_publica/blob/main/docs/PENDENCIAS.md).
-- **Decisões:** 220 ADRs no [[índice|ADR-Index]].
+- **Decisões:** 221 ADRs no [[índice|ADR-Index]].
